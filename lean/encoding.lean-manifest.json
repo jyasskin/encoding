@@ -1,0 +1,1650 @@
+{
+  "schema_version": 1,
+  "spec": "encoding",
+  "base_urls": [
+    "https://encoding.spec.whatwg.org/"
+  ],
+  "module": "Encoding.Generated",
+  "namespace": "Encoding",
+  "imports": [
+    "Bikeshed2Lean",
+    "Infra",
+    "Encoding.Manual"
+  ],
+  "symbols": {
+    "concept-stream": {
+      "spec": "encoding",
+      "id": "concept-stream",
+      "old_ids": [],
+      "link_texts": [
+        "I/O queue"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.IOQueue",
+      "local_name": "IOQueue",
+      "module": null,
+      "kind": "type",
+      "type": "List",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.IOQueue",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "type",
+        "data-lean-name": "Encoding.IOQueue",
+        "data-lean-type": "List"
+      }
+    },
+    "end-of-stream": {
+      "spec": "encoding",
+      "id": "end-of-stream",
+      "old_ids": [],
+      "link_texts": [
+        "End-of-queue"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "none",
+      "local_name": "none",
+      "module": null,
+      "kind": "const",
+      "type": "",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "none",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "const",
+        "data-lean-name": "none"
+      }
+    },
+    "concept-stream-read": {
+      "spec": "encoding",
+      "id": "concept-stream-read",
+      "old_ids": [],
+      "link_texts": [
+        "read"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [
+        "I/O queue"
+      ],
+      "lean_name": "Encoding.IOQueue.readN",
+      "local_name": "readN",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "\u03b1",
+          "type": "Type",
+          "implicit": true,
+          "raw_binder": "{\u03b1 : Type}"
+        },
+        {
+          "name": "n",
+          "type": "Nat",
+          "raw_binder": "(n : Nat)"
+        },
+        {
+          "name": "q",
+          "type": "IOQueue \u03b1",
+          "raw_binder": "(q : IOQueue \u03b1)"
+        }
+      ],
+      "return_type": "List \u03b1 \u00d7 IOQueue \u03b1",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.IOQueue.readN",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.IOQueue.readN",
+        "data-lean-params": "{\u03b1 : Type} (n : Nat) (q : IOQueue \u03b1)",
+        "data-lean-ret": "List \u03b1 \u00d7 IOQueue \u03b1"
+      }
+    },
+    "i-o-queue-peek": {
+      "spec": "encoding",
+      "id": "i-o-queue-peek",
+      "old_ids": [],
+      "link_texts": [
+        "peek"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [
+        "I/O queue"
+      ],
+      "lean_name": "Encoding.IOQueue.peekN",
+      "local_name": "peekN",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "\u03b1",
+          "type": "Type",
+          "implicit": true,
+          "raw_binder": "{\u03b1 : Type}"
+        },
+        {
+          "name": "n",
+          "type": "Nat",
+          "raw_binder": "(n : Nat)"
+        },
+        {
+          "name": "q",
+          "type": "IOQueue \u03b1",
+          "raw_binder": "(q : IOQueue \u03b1)"
+        }
+      ],
+      "return_type": "List \u03b1",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.IOQueue.peekN",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.IOQueue.peekN",
+        "data-lean-params": "{\u03b1 : Type} (n : Nat) (q : IOQueue \u03b1)",
+        "data-lean-ret": "List \u03b1"
+      }
+    },
+    "concept-stream-push": {
+      "spec": "encoding",
+      "id": "concept-stream-push",
+      "old_ids": [],
+      "link_texts": [
+        "push"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [
+        "I/O queue"
+      ],
+      "lean_name": "Encoding.QueuePush.pushVal",
+      "local_name": "pushVal",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "\u03b2",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b3",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "",
+          "type": "QueuePush \u03b2 \u03b3",
+          "instance": true,
+          "raw_binder": "[QueuePush \u03b2 \u03b3]"
+        },
+        {
+          "name": "q",
+          "type": "IOQueue \u03b2",
+          "raw_binder": "(q : IOQueue \u03b2)"
+        },
+        {
+          "name": "x",
+          "type": "\u03b3",
+          "raw_binder": "(x : \u03b3)"
+        }
+      ],
+      "return_type": "IOQueue \u03b2",
+      "effect": "mut-self",
+      "error_type": null,
+      "manual": "Encoding.QueuePush.pushVal",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-effect": "mut-self",
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.QueuePush.pushVal",
+        "data-lean-params": "{\u03b2 \u03b3 : Type} [QueuePush \u03b2 \u03b3] (q : IOQueue \u03b2) (x : \u03b3)",
+        "data-lean-ret": "IOQueue \u03b2"
+      }
+    },
+    "concept-stream-prepend": {
+      "spec": "encoding",
+      "id": "concept-stream-prepend",
+      "old_ids": [],
+      "link_texts": [
+        "restore"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [
+        "I/O queue"
+      ],
+      "lean_name": "Encoding.IOQueue.prepend",
+      "local_name": "prepend",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "\u03b1",
+          "type": "Type",
+          "implicit": true,
+          "raw_binder": "{\u03b1 : Type}"
+        },
+        {
+          "name": "q",
+          "type": "IOQueue \u03b1",
+          "raw_binder": "(q : IOQueue \u03b1)"
+        },
+        {
+          "name": "x",
+          "type": "\u03b1",
+          "raw_binder": "(x : \u03b1)"
+        }
+      ],
+      "return_type": "IOQueue \u03b1",
+      "effect": "mut-self",
+      "error_type": null,
+      "manual": "Encoding.IOQueue.prepend",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-effect": "mut-self",
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.IOQueue.prepend",
+        "data-lean-params": "{\u03b1 : Type} (q : IOQueue \u03b1) (x : \u03b1)",
+        "data-lean-ret": "IOQueue \u03b1"
+      }
+    },
+    "encoding": {
+      "spec": "encoding",
+      "id": "encoding",
+      "old_ids": [],
+      "link_texts": [
+        "encoding"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.Encoding",
+      "local_name": "Encoding",
+      "module": null,
+      "kind": "type",
+      "type": "",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.Encoding",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "type",
+        "data-lean-name": "Encoding.Encoding"
+      }
+    },
+    "decoder": {
+      "spec": "encoding",
+      "id": "decoder",
+      "old_ids": [],
+      "link_texts": [
+        "decoder"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.mkDecoderFrom",
+      "local_name": "mkDecoderFrom",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "e",
+          "type": "Encoding",
+          "raw_binder": "(e : Encoding)"
+        },
+        {
+          "name": "cfg",
+          "type": "(UTF8DecoderState \u2192 IOQueue UInt8 \u2192 Option UInt8 \u2192 HandlerResult Char \u00d7 IOQueue UInt8 \u00d7 UTF8DecoderState) \u00d7 (IOQueue UInt8 \u2192 UTF8DecoderState \u2192 Nat)",
+          "default": "(utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0))",
+          "optional": true,
+          "raw_binder": "(cfg : (UTF8DecoderState \u2192 IOQueue UInt8 \u2192 Option UInt8 \u2192 HandlerResult Char \u00d7 IOQueue UInt8 \u00d7 UTF8DecoderState) \u00d7 (IOQueue UInt8 \u2192 UTF8DecoderState \u2192 Nat) := (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))"
+        }
+      ],
+      "return_type": "HandlerInstance UInt8 Char UTF8DecoderState",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.mkDecoderFrom",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.mkDecoderFrom",
+        "data-lean-params": "(e : Encoding) (cfg : (UTF8DecoderState \u2192 IOQueue UInt8 \u2192 Option UInt8 \u2192 HandlerResult Char \u00d7 IOQueue UInt8 \u00d7 UTF8DecoderState) \u00d7 (IOQueue UInt8 \u2192 UTF8DecoderState \u2192 Nat) := (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))",
+        "data-lean-ret": "HandlerInstance UInt8 Char UTF8DecoderState"
+      }
+    },
+    "encoder": {
+      "spec": "encoding",
+      "id": "encoder",
+      "old_ids": [],
+      "link_texts": [
+        "encoder"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.mkEncodingEncoder",
+      "local_name": "mkEncodingEncoder",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "e",
+          "type": "Encoding",
+          "raw_binder": "(e : Encoding)"
+        },
+        {
+          "name": "utf8Step",
+          "type": "IOQueue Char \u2192 Option Char \u2192 HandlerResult UInt8",
+          "default": "utf8Encoder",
+          "optional": true,
+          "raw_binder": "(utf8Step : IOQueue Char \u2192 Option Char \u2192 HandlerResult UInt8 := utf8Encoder)"
+        }
+      ],
+      "return_type": "Encoder",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.mkEncodingEncoder",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.mkEncodingEncoder",
+        "data-lean-params": "(e : Encoding) (utf8Step : IOQueue Char \u2192 Option Char \u2192 HandlerResult UInt8 := utf8Encoder)",
+        "data-lean-ret": "Encoder"
+      }
+    },
+    "handler": {
+      "spec": "encoding",
+      "id": "handler",
+      "old_ids": [],
+      "link_texts": [
+        "handler"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.CodecHandler.runStep",
+      "local_name": "runStep",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "H",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b1",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b2",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "",
+          "type": "CodecHandler H \u03b1 \u03b2",
+          "instance": true,
+          "raw_binder": "[CodecHandler H \u03b1 \u03b2]"
+        },
+        {
+          "name": "r",
+          "type": "H",
+          "raw_binder": "(r : H)"
+        },
+        {
+          "name": "input",
+          "type": "IOQueue \u03b1",
+          "raw_binder": "(input : IOQueue \u03b1)"
+        },
+        {
+          "name": "item",
+          "type": "Option \u03b1",
+          "optional": true,
+          "raw_binder": "(item : Option \u03b1)"
+        }
+      ],
+      "return_type": "HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 H",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.CodecHandler.runStep",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.CodecHandler.runStep",
+        "data-lean-params": "{H \u03b1 \u03b2 : Type} [CodecHandler H \u03b1 \u03b2] (r : H) (input : IOQueue \u03b1) (item : Option \u03b1)",
+        "data-lean-ret": "HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 H"
+      }
+    },
+    "finished": {
+      "spec": "encoding",
+      "id": "finished",
+      "old_ids": [],
+      "link_texts": [
+        "finished"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.HandlerResult.finished",
+      "local_name": "finished",
+      "module": null,
+      "kind": "const",
+      "type": "",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.HandlerResult.finished",
+      "member_of": "HandlerResult",
+      "ctor": "finished",
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-ctor": "finished",
+        "data-lean-kind": "const",
+        "data-lean-member-of": "HandlerResult",
+        "data-lean-name": "Encoding.HandlerResult.finished"
+      }
+    },
+    "error": {
+      "spec": "encoding",
+      "id": "error",
+      "old_ids": [],
+      "link_texts": [
+        "error"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.HandlerResult.error",
+      "local_name": "error",
+      "module": null,
+      "kind": "const",
+      "type": "",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.HandlerResult.error",
+      "member_of": "HandlerResult",
+      "ctor": "error",
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-ctor": "error",
+        "data-lean-kind": "const",
+        "data-lean-member-of": "HandlerResult",
+        "data-lean-name": "Encoding.HandlerResult.error"
+      },
+      "value_type": "Option Infra.CodePoint"
+    },
+    "continue": {
+      "spec": "encoding",
+      "id": "continue",
+      "old_ids": [],
+      "link_texts": [
+        "continue"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.HandlerResult.cont",
+      "local_name": "cont",
+      "module": null,
+      "kind": "const",
+      "type": "",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.HandlerResult.cont",
+      "member_of": "HandlerResult",
+      "ctor": "cont",
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-ctor": "cont",
+        "data-lean-kind": "const",
+        "data-lean-member-of": "HandlerResult",
+        "data-lean-name": "Encoding.HandlerResult.cont"
+      }
+    },
+    "error-mode": {
+      "spec": "encoding",
+      "id": "error-mode",
+      "old_ids": [],
+      "link_texts": [
+        "error mode"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.ErrorMode",
+      "local_name": "ErrorMode",
+      "module": null,
+      "kind": "type",
+      "type": "",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.ErrorMode",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "type",
+        "data-lean-name": "Encoding.ErrorMode"
+      }
+    },
+    "concept-encoding-run": {
+      "spec": "encoding",
+      "id": "concept-encoding-run",
+      "old_ids": [],
+      "link_texts": [
+        "process a queue",
+        "processing a queue"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.processQueue",
+      "local_name": "processQueue",
+      "module": null,
+      "kind": "algorithm",
+      "type": "",
+      "params": [
+        {
+          "name": "H",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b1",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b2",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "",
+          "type": "CodecHandler H \u03b1 \u03b2",
+          "instance": true,
+          "raw_binder": "[CodecHandler H \u03b1 \u03b2]"
+        },
+        {
+          "name": "ed",
+          "type": "H",
+          "raw_binder": "(ed : H)"
+        },
+        {
+          "name": "input",
+          "type": "IOQueue \u03b1",
+          "raw_binder": "(input : IOQueue \u03b1)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue \u03b2",
+          "raw_binder": "(output : IOQueue \u03b2)"
+        },
+        {
+          "name": "mode",
+          "type": "ErrorMode",
+          "raw_binder": "(mode : ErrorMode)"
+        },
+        {
+          "name": "stepItem",
+          "type": "Option \u03b1 \u2192 H \u2192 IOQueue \u03b1 \u2192 IOQueue \u03b2 \u2192 ErrorMode \u2192 HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H",
+          "default": "processAnItem",
+          "optional": true,
+          "raw_binder": "(stepItem : Option \u03b1 \u2192 H \u2192 IOQueue \u03b1 \u2192 IOQueue \u03b2 \u2192 ErrorMode \u2192 HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H := processAnItem)"
+        }
+      ],
+      "return_type": "HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.processQueue",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-name": "Encoding.processQueue",
+        "data-lean-params": "{H \u03b1 \u03b2 : Type} [CodecHandler H \u03b1 \u03b2] (ed : H) (input : IOQueue \u03b1) (output : IOQueue \u03b2) (mode : ErrorMode) (stepItem : Option \u03b1 \u2192 H \u2192 IOQueue \u03b1 \u2192 IOQueue \u03b2 \u2192 ErrorMode \u2192 HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H := processAnItem)",
+        "data-lean-ret": "HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H"
+      }
+    },
+    "concept-encoding-process": {
+      "spec": "encoding",
+      "id": "concept-encoding-process",
+      "old_ids": [],
+      "link_texts": [
+        "process an item",
+        "processing an item"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.processAnItem",
+      "local_name": "processAnItem",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "{H : Type} \u2192 {\u03b1 : Type} \u2192 {\u03b2 : Type} \u2192 [CodecHandler H \u03b1 \u03b2] \u2192 [QueuePush \u03b2 Char] \u2192 [QueuePush \u03b2 (List UInt8)] \u2192 Option \u03b1 \u2192 H \u2192 IOQueue \u03b1 \u2192 IOQueue \u03b2 \u2192 ErrorMode \u2192 HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H",
+      "params": [
+        {
+          "name": "H",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b1",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "\u03b2",
+          "type": "Type",
+          "implicit": true
+        },
+        {
+          "name": "",
+          "type": "CodecHandler H \u03b1 \u03b2",
+          "instance": true,
+          "raw_binder": "[CodecHandler H \u03b1 \u03b2]"
+        },
+        {
+          "name": "",
+          "type": "QueuePush \u03b2 Char",
+          "instance": true,
+          "raw_binder": "[QueuePush \u03b2 Char]"
+        },
+        {
+          "name": "",
+          "type": "QueuePush \u03b2 (List UInt8)",
+          "instance": true,
+          "raw_binder": "[QueuePush \u03b2 (List UInt8)]"
+        },
+        {
+          "name": "item",
+          "type": "Option \u03b1",
+          "optional": true,
+          "raw_binder": "(item : Option \u03b1)"
+        },
+        {
+          "name": "encoderDecoder",
+          "type": "H",
+          "raw_binder": "(encoderDecoder : H)"
+        },
+        {
+          "name": "input",
+          "type": "IOQueue \u03b1",
+          "raw_binder": "(input : IOQueue \u03b1)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue \u03b2",
+          "raw_binder": "(output : IOQueue \u03b2)"
+        },
+        {
+          "name": "mode",
+          "type": "ErrorMode",
+          "raw_binder": "(mode : ErrorMode)"
+        }
+      ],
+      "return_type": "HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.processAnItem",
+        "data-lean-params": "{H \u03b1 \u03b2 : Type} [CodecHandler H \u03b1 \u03b2] [QueuePush \u03b2 Char] [QueuePush \u03b2 (List UInt8)] (item : Option \u03b1) (encoderDecoder : H) (input : IOQueue \u03b1) (output : IOQueue \u03b2) (mode : ErrorMode)",
+        "data-lean-ret": "HandlerResult \u03b2 \u00d7 IOQueue \u03b1 \u00d7 IOQueue \u03b2 \u00d7 H"
+      }
+    },
+    "get-an-output-encoding": {
+      "spec": "encoding",
+      "id": "get-an-output-encoding",
+      "old_ids": [],
+      "link_texts": [
+        "get an output encoding"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.getOutputEncoding",
+      "local_name": "getOutputEncoding",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "Encoding \u2192 Encoding",
+      "params": [
+        {
+          "name": "encoding",
+          "type": "Encoding"
+        }
+      ],
+      "return_type": "Encoding",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.getOutputEncoding"
+      }
+    },
+    "utf-8-decode": {
+      "spec": "encoding",
+      "id": "utf-8-decode",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 decode"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf8Decode",
+      "local_name": "utf8Decode",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "IOQueue UInt8 \u2192 IOQueue Char \u2192 IOQueue Char",
+      "params": [
+        {
+          "name": "ioQueue",
+          "type": "IOQueue UInt8",
+          "raw_binder": "(ioQueue : IOQueue UInt8)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue Char",
+          "default": "[]",
+          "optional": true,
+          "raw_binder": "(output : IOQueue Char := [])"
+        }
+      ],
+      "return_type": "IOQueue Char",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.utf8Decode",
+        "data-lean-params": "(ioQueue : IOQueue UInt8) (output : IOQueue Char := [])"
+      }
+    },
+    "utf-8-decode-without-bom": {
+      "spec": "encoding",
+      "id": "utf-8-decode-without-bom",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 decode without BOM"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf8DecodeWithoutBOM",
+      "local_name": "utf8DecodeWithoutBOM",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "IOQueue UInt8 \u2192 IOQueue Char \u2192 IOQueue Char",
+      "params": [
+        {
+          "name": "ioQueue",
+          "type": "IOQueue UInt8",
+          "raw_binder": "(ioQueue : IOQueue UInt8)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue Char",
+          "default": "[]",
+          "optional": true,
+          "raw_binder": "(output : IOQueue Char := [])"
+        }
+      ],
+      "return_type": "IOQueue Char",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.utf8DecodeWithoutBOM",
+        "data-lean-params": "(ioQueue : IOQueue UInt8) (output : IOQueue Char := [])"
+      }
+    },
+    "utf-8-encode": {
+      "spec": "encoding",
+      "id": "utf-8-encode",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 encode"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf8Encode",
+      "local_name": "utf8Encode",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "IOQueue Char \u2192 IOQueue UInt8 \u2192 IOQueue UInt8",
+      "params": [
+        {
+          "name": "ioQueue",
+          "type": "IOQueue Char",
+          "raw_binder": "(ioQueue : IOQueue Char)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue UInt8",
+          "default": "[]",
+          "optional": true,
+          "raw_binder": "(output : IOQueue UInt8 := [])"
+        }
+      ],
+      "return_type": "IOQueue UInt8",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.utf8Encode",
+        "data-lean-params": "(ioQueue : IOQueue Char) (output : IOQueue UInt8 := [])"
+      }
+    },
+    "encode": {
+      "spec": "encoding",
+      "id": "encode",
+      "old_ids": [],
+      "link_texts": [
+        "encode"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.encode",
+      "local_name": "encode",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "IOQueue Char \u2192 Encoding \u2192 IOQueue UInt8 \u2192 IOQueue UInt8",
+      "params": [
+        {
+          "name": "ioQueue",
+          "type": "IOQueue Char",
+          "raw_binder": "(ioQueue : IOQueue Char)"
+        },
+        {
+          "name": "encoding",
+          "type": "Encoding",
+          "raw_binder": "(encoding : Encoding)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue UInt8",
+          "default": "[]",
+          "optional": true,
+          "raw_binder": "(output : IOQueue UInt8 := [])"
+        }
+      ],
+      "return_type": "IOQueue UInt8",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.encode",
+        "data-lean-params": "(ioQueue : IOQueue Char) (encoding : Encoding) (output : IOQueue UInt8 := [])"
+      }
+    },
+    "get-an-encoder": {
+      "spec": "encoding",
+      "id": "get-an-encoder",
+      "old_ids": [],
+      "link_texts": [
+        "get an encoder",
+        "getting an encoder"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.getEncoder",
+      "local_name": "getEncoder",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "Encoding \u2192 Encoder",
+      "params": [
+        {
+          "name": "encoding",
+          "type": "Encoding"
+        }
+      ],
+      "return_type": "Encoder",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.getEncoder"
+      }
+    },
+    "encode-or-fail": {
+      "spec": "encoding",
+      "id": "encode-or-fail",
+      "old_ids": [],
+      "link_texts": [
+        "encode or fail"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.encodeOrFail",
+      "local_name": "encodeOrFail",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "IOQueue Char \u2192 Encoder \u2192 IOQueue UInt8 \u2192 Option Nat \u00d7 IOQueue UInt8 \u00d7 IOQueue Char",
+      "params": [
+        {
+          "name": "ioQueue",
+          "type": "IOQueue Char",
+          "raw_binder": "(ioQueue : IOQueue Char)"
+        },
+        {
+          "name": "encoder",
+          "type": "Encoder",
+          "raw_binder": "(encoder : Encoder)"
+        },
+        {
+          "name": "output",
+          "type": "IOQueue UInt8",
+          "raw_binder": "(output : IOQueue UInt8)"
+        }
+      ],
+      "return_type": "Option Nat \u00d7 IOQueue UInt8 \u00d7 IOQueue Char",
+      "effect": "mut-queue",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-effect": "mut-queue",
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.encodeOrFail",
+        "data-lean-params": "(ioQueue : IOQueue Char) (encoder : Encoder) (output : IOQueue UInt8)",
+        "data-lean-ret": "Option Nat \u00d7 IOQueue UInt8 \u00d7 IOQueue Char"
+      }
+    },
+    "utf-8": {
+      "spec": "encoding",
+      "id": "utf-8",
+      "old_ids": [],
+      "link_texts": [
+        "8.1. UTF-8",
+        "UTF-8"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf8",
+      "local_name": "utf8",
+      "module": null,
+      "kind": "const",
+      "type": "Encoding",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.utf8",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "const",
+        "data-lean-name": "Encoding.utf8",
+        "data-lean-type": "Encoding"
+      }
+    },
+    "utf-8-decoder": {
+      "spec": "encoding",
+      "id": "utf-8-decoder",
+      "old_ids": [],
+      "link_texts": [
+        "8.1.1. UTF-8 decoder",
+        "UTF-8 decoder"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf8Decoder",
+      "local_name": "utf8Decoder",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "UTF8DecoderState \u2192 IOQueue UInt8 \u2192 Option UInt8 \u2192 HandlerResult Char \u00d7 IOQueue UInt8 \u00d7 UTF8DecoderState",
+      "params": [
+        {
+          "name": "state",
+          "type": "UTF8DecoderState",
+          "raw_binder": "(state : UTF8DecoderState)"
+        },
+        {
+          "name": "ioQueue",
+          "type": "IOQueue UInt8",
+          "raw_binder": "(ioQueue : IOQueue UInt8)"
+        },
+        {
+          "name": "byte",
+          "type": "Option UInt8",
+          "optional": true,
+          "raw_binder": "(byte : Option UInt8)"
+        }
+      ],
+      "return_type": "HandlerResult Char \u00d7 IOQueue UInt8 \u00d7 UTF8DecoderState",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.utf8Decoder",
+        "data-lean-params": "(state : UTF8DecoderState) (ioQueue : IOQueue UInt8) (byte : Option UInt8)",
+        "data-lean-ret": "HandlerResult Char \u00d7 IOQueue UInt8 \u00d7 UTF8DecoderState"
+      }
+    },
+    "lean-struct-utf8decoderstate": {
+      "spec": "encoding",
+      "id": "lean-struct-utf8decoderstate",
+      "old_ids": [],
+      "link_texts": [
+        "UTF8DecoderState"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.UTF8DecoderState",
+      "local_name": "UTF8DecoderState",
+      "module": "Encoding.Generated",
+      "kind": "struct",
+      "type": "Type",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": [
+        {
+          "spec_id": "utf-8-code-point",
+          "name": "utf8CodePoint",
+          "lean_name": "UTF8DecoderState.utf8CodePoint",
+          "type": "Nat",
+          "default": "0"
+        },
+        {
+          "spec_id": "utf-8-bytes-seen",
+          "name": "utf8BytesSeen",
+          "lean_name": "UTF8DecoderState.utf8BytesSeen",
+          "type": "Nat",
+          "default": "0"
+        },
+        {
+          "spec_id": "utf-8-bytes-needed",
+          "name": "utf8BytesNeeded",
+          "lean_name": "UTF8DecoderState.utf8BytesNeeded",
+          "type": "Nat",
+          "default": "0"
+        },
+        {
+          "spec_id": "utf-8-lower-boundary",
+          "name": "utf8LowerBoundary",
+          "lean_name": "UTF8DecoderState.utf8LowerBoundary",
+          "type": "UInt8",
+          "default": "0x80"
+        },
+        {
+          "spec_id": "utf-8-upper-boundary",
+          "name": "utf8UpperBoundary",
+          "lean_name": "UTF8DecoderState.utf8UpperBoundary",
+          "type": "UInt8",
+          "default": "0xBF"
+        }
+      ],
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {}
+    },
+    "utf-8-code-point": {
+      "spec": "encoding",
+      "id": "utf-8-code-point",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 code point"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.UTF8DecoderState.utf8CodePoint",
+      "local_name": "UTF8DecoderState.utf8CodePoint",
+      "module": "Encoding.Generated",
+      "kind": "field",
+      "type": "Nat",
+      "params": [],
+      "return_type": "Nat",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": "UTF8DecoderState",
+      "ctor": null,
+      "field_name": "utf8CodePoint",
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-field": "utf8CodePoint",
+        "data-lean-member-of": "UTF8DecoderState",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.UTF8DecoderState.utf8CodePoint"
+      }
+    },
+    "utf-8-bytes-seen": {
+      "spec": "encoding",
+      "id": "utf-8-bytes-seen",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 bytes seen"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.UTF8DecoderState.utf8BytesSeen",
+      "local_name": "UTF8DecoderState.utf8BytesSeen",
+      "module": "Encoding.Generated",
+      "kind": "field",
+      "type": "Nat",
+      "params": [],
+      "return_type": "Nat",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": "UTF8DecoderState",
+      "ctor": null,
+      "field_name": "utf8BytesSeen",
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-field": "utf8BytesSeen",
+        "data-lean-member-of": "UTF8DecoderState",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.UTF8DecoderState.utf8BytesSeen"
+      }
+    },
+    "utf-8-bytes-needed": {
+      "spec": "encoding",
+      "id": "utf-8-bytes-needed",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 bytes needed"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.UTF8DecoderState.utf8BytesNeeded",
+      "local_name": "UTF8DecoderState.utf8BytesNeeded",
+      "module": "Encoding.Generated",
+      "kind": "field",
+      "type": "Nat",
+      "params": [],
+      "return_type": "Nat",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": "UTF8DecoderState",
+      "ctor": null,
+      "field_name": "utf8BytesNeeded",
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-field": "utf8BytesNeeded",
+        "data-lean-member-of": "UTF8DecoderState",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.UTF8DecoderState.utf8BytesNeeded"
+      }
+    },
+    "utf-8-lower-boundary": {
+      "spec": "encoding",
+      "id": "utf-8-lower-boundary",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 lower boundary"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.UTF8DecoderState.utf8LowerBoundary",
+      "local_name": "UTF8DecoderState.utf8LowerBoundary",
+      "module": "Encoding.Generated",
+      "kind": "field",
+      "type": "UInt8",
+      "params": [],
+      "return_type": "UInt8",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": "UTF8DecoderState",
+      "ctor": null,
+      "field_name": "utf8LowerBoundary",
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-field": "utf8LowerBoundary",
+        "data-lean-member-of": "UTF8DecoderState",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.UTF8DecoderState.utf8LowerBoundary"
+      }
+    },
+    "utf-8-upper-boundary": {
+      "spec": "encoding",
+      "id": "utf-8-upper-boundary",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-8 upper boundary"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.UTF8DecoderState.utf8UpperBoundary",
+      "local_name": "UTF8DecoderState.utf8UpperBoundary",
+      "module": "Encoding.Generated",
+      "kind": "field",
+      "type": "UInt8",
+      "params": [],
+      "return_type": "UInt8",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": "UTF8DecoderState",
+      "ctor": null,
+      "field_name": "utf8UpperBoundary",
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-field": "utf8UpperBoundary",
+        "data-lean-member-of": "UTF8DecoderState",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.UTF8DecoderState.utf8UpperBoundary"
+      }
+    },
+    "utf-8-encoder": {
+      "spec": "encoding",
+      "id": "utf-8-encoder",
+      "old_ids": [],
+      "link_texts": [
+        "8.1.2. UTF-8 encoder",
+        "UTF-8 encoder"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf8Encoder",
+      "local_name": "utf8Encoder",
+      "module": "Encoding.Generated",
+      "kind": "algorithm",
+      "type": "IOQueue Char \u2192 Option Char \u2192 HandlerResult UInt8",
+      "params": [
+        {
+          "name": "unused",
+          "type": "IOQueue Char",
+          "raw_binder": "(unused : IOQueue Char)"
+        },
+        {
+          "name": "codePoint",
+          "type": "Option Char",
+          "optional": true,
+          "raw_binder": "(codePoint : Option Char)"
+        }
+      ],
+      "return_type": "HandlerResult UInt8",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "algorithm",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.utf8Encoder",
+        "data-lean-params": "(unused : IOQueue Char) (codePoint : Option Char)",
+        "data-lean-ret": "HandlerResult UInt8"
+      }
+    },
+    "replacement": {
+      "spec": "encoding",
+      "id": "replacement",
+      "old_ids": [],
+      "link_texts": [
+        "14.1. replacement",
+        "replacement"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.replacement",
+      "local_name": "replacement",
+      "module": null,
+      "kind": "const",
+      "type": "Encoding",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.replacement",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "const",
+        "data-lean-name": "Encoding.replacement",
+        "data-lean-type": "Encoding"
+      }
+    },
+    "utf-16be-le": {
+      "spec": "encoding",
+      "id": "utf-16be-le",
+      "old_ids": [],
+      "link_texts": [
+        "UTF-16BE/LE"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.isUTF16BELE",
+      "local_name": "isUTF16BELE",
+      "module": "Encoding.Generated",
+      "kind": "predicate",
+      "type": "Encoding \u2192 Bool",
+      "params": [
+        {
+          "name": "x",
+          "type": "Encoding"
+        }
+      ],
+      "return_type": "Bool",
+      "effect": "pure",
+      "error_type": null,
+      "manual": null,
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "predicate",
+        "data-lean-module": "Encoding.Generated",
+        "data-lean-name": "Encoding.isUTF16BELE"
+      }
+    },
+    "utf-16be": {
+      "spec": "encoding",
+      "id": "utf-16be",
+      "old_ids": [],
+      "link_texts": [
+        "14.3. UTF-16BE",
+        "UTF-16BE"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf16be",
+      "local_name": "utf16be",
+      "module": null,
+      "kind": "const",
+      "type": "Encoding",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.utf16be",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "const",
+        "data-lean-name": "Encoding.utf16be",
+        "data-lean-type": "Encoding"
+      }
+    },
+    "utf-16le": {
+      "spec": "encoding",
+      "id": "utf-16le",
+      "old_ids": [],
+      "link_texts": [
+        "14.4. UTF-16LE",
+        "UTF-16LE"
+      ],
+      "dfn_type": "dfn",
+      "dfn_for": [],
+      "lean_name": "Encoding.utf16le",
+      "local_name": "utf16le",
+      "module": null,
+      "kind": "const",
+      "type": "Encoding",
+      "params": [],
+      "return_type": "",
+      "effect": "pure",
+      "error_type": null,
+      "manual": "Encoding.utf16le",
+      "member_of": null,
+      "ctor": null,
+      "field_name": null,
+      "elem_fn": null,
+      "list_helper": null,
+      "fields": null,
+      "ctors": null,
+      "context_params": [],
+      "data_lean_attrs": {
+        "data-lean-kind": "const",
+        "data-lean-name": "Encoding.utf16le",
+        "data-lean-type": "Encoding"
+      }
+    }
+  }
+}

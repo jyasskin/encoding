@@ -1,0 +1,24 @@
+name = "Encoding"
+version = "0.1.0"
+defaultTargets = ["Encoding", "encoding_tests"]
+
+[[require]]
+name = "Bikeshed2Lean"
+path = "../../bikeshed2lean/lean"
+
+[[require]]
+name = "Infra"
+path = "../../infra/lean"
+
+[[lean_lib]]
+name = "Encoding"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "EncodingTests"
+
+[[lean_exe]]
+name = "encoding_tests"
+root = "EncodingTests"

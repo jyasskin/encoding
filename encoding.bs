@@ -10,6 +10,8 @@ Translation: zh-Hans https://htmlspecs.com/encoding/
 Translation: ko https://ko.htmlspecs.com/encoding/
 Markup Shorthands: css off
 Translate IDs: dictdef-textdecoderoptions textdecoderoptions,dictdef-textdecodeoptions textdecodeoptions,index section-index
+Lean-Namespace: Encoding
+Lean-Import: Infra
 </pre>
 
 <pre class=biblio>
@@ -105,9 +107,9 @@ bitwise AND by "&amp;", and bitwise OR by "|".
 
 <hr>
 
-<p>An <dfn id=concept-stream export>I/O queue</dfn> is a type of <a for=/>list</a> with
+<p>An <dfn id=concept-stream export lean-kind="type" lean-manual="Encoding.IOQueue" lean-type="List">I/O queue</dfn> is a type of <a for=/>list</a> with
 <a for=list>items</a> of a particular type (i.e., <a>bytes</a> or <a>scalar values</a>).
-<dfn id="end-of-stream" export>End-of-queue</dfn> is a special <a for=list>item</a> that can be
+<dfn id="end-of-stream" export lean-kind="const" lean-manual="none">End-of-queue</dfn> is a special <a for=list>item</a> that can be
 present in <a for=/>I/O queues</a> of any type and it signifies that there are no more
 <a for=list>items</a> in the queue.
 
@@ -128,7 +130,7 @@ present in <a for=/>I/O queues</a> of any type and it signifies that there are n
 </div>
 
 <div algorithm>
-<p>To <dfn id=concept-stream-read for="I/O queue" export>read</dfn> an <a for=list>item</a> from an
+<p>To <dfn id=concept-stream-read for="I/O queue" export lean-kind="algorithm" lean-manual="Encoding.IOQueue.readN" lean-params="{α : Type} (n : Nat) (q : IOQueue α)" lean-ret="List α × IOQueue α">read</dfn> an <a for=list>item</a> from an
 <a for=/>I/O queue</a> <var>ioQueue</var>:
 
 <ol>
@@ -164,7 +166,7 @@ present in <a for=/>I/O queues</a> of any type and it signifies that there are n
 </div>
 
 <div algorithm>
-<p>To <dfn for="I/O queue" export>peek</dfn> a number <var>number</var> of <a for=list>items</a>
+<p>To <dfn for="I/O queue" export lean-kind="algorithm" lean-manual="Encoding.IOQueue.peekN" lean-params="{α : Type} (n : Nat) (q : IOQueue α)" lean-ret="List α">peek</dfn> a number <var>number</var> of <a for=list>items</a>
 from an <a for=/>I/O queue</a> <var>ioQueue</var>:
 
 <ol>
@@ -190,7 +192,7 @@ from an <a for=/>I/O queue</a> <var>ioQueue</var>:
 </div>
 
 <div algorithm>
-<p>To <dfn id=concept-stream-push for="I/O queue" export>push</dfn> an <a for=list>item</a>
+<p>To <dfn id=concept-stream-push for="I/O queue" export lean-kind="algorithm" lean-effect="mut-self" lean-manual="Encoding.QueuePush.pushVal" lean-params="{β γ : Type} [QueuePush β γ] (q : IOQueue β) (x : γ)" lean-ret="IOQueue β">push</dfn> an <a for=list>item</a>
 <var>item</var> to an <a for=/>I/O queue</a> <var>ioQueue</var>:
 
 <ol>
@@ -215,7 +217,7 @@ from an <a for=/>I/O queue</a> <var>ioQueue</var>:
 </div>
 
 <div algorithm>
-<p>To <dfn id=concept-stream-prepend for="I/O queue">restore</dfn> an <a for=list>item</a> other
+<p>To <dfn id=concept-stream-prepend for="I/O queue" lean-kind="algorithm" lean-effect="mut-self" lean-manual="Encoding.IOQueue.prepend" lean-params="{α : Type} (q : IOQueue α) (x : α)" lean-ret="IOQueue α">restore</dfn> an <a for=list>item</a> other
 than <a>end-of-queue</a> to an <a for=/>I/O queue</a>, perform the <a for=/>list</a>
 <a for=list>prepend</a> operation. To <a for="I/O queue">restore</a> a <a for=/>list</a> of
 <a for=list>items</a> excluding <a>end-of-queue</a> to an <a for=/>I/O queue</a>, insert those
@@ -282,7 +284,7 @@ algorithms, as detailed in [[#implementation-considerations]].
 
 <h2 id=encodings>Encodings</h2>
 
-<p>An <dfn export>encoding</dfn> defines a mapping from a <a>scalar value</a> sequence to
+<p>An <dfn export lean-kind="type" lean-manual="Encoding.Encoding">encoding</dfn> defines a mapping from a <a>scalar value</a> sequence to
 a <a>byte</a> sequence (and vice versa). Each <a for=/>encoding</a> has a
 <dfn id=name export for=encoding>name</dfn>, and one or more
 <dfn id=label export for=encoding lt=label>labels</dfn>.
@@ -300,17 +302,17 @@ This specification does not provide wrapper algorithms that would combine with <
 
 <h3 id=encoders-and-decoders>Encoders and decoders</h3>
 
-<p>Each <a for=/>encoding</a> has an associated <dfn>decoder</dfn> and most of them have an
-associated <dfn>encoder</dfn>. Instances of <a for=/>decoders</a> and <a for=/>encoders</a> have a
-<dfn>handler</dfn> algorithm and might also have state. A <a>handler</a> algorithm takes an input
+<p>Each <a for=/>encoding</a> has an associated <dfn lean-kind="algorithm" lean-manual="Encoding.mkDecoderFrom" lean-params="(e : Encoding) (cfg : (UTF8DecoderState → IOQueue UInt8 → Option UInt8 → HandlerResult Char × IOQueue UInt8 × UTF8DecoderState) × (IOQueue UInt8 → UTF8DecoderState → Nat) := (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))" lean-ret="HandlerInstance UInt8 Char UTF8DecoderState">decoder</dfn> and most of them have an
+associated <dfn lean-kind="algorithm" lean-manual="Encoding.mkEncodingEncoder" lean-params="(e : Encoding) (utf8Step : IOQueue Char → Option Char → HandlerResult UInt8 := utf8Encoder)" lean-ret="Encoder">encoder</dfn>. Instances of <a for=/>decoders</a> and <a for=/>encoders</a> have a
+<dfn lean-kind="algorithm" lean-manual="Encoding.CodecHandler.runStep" lean-params="{H α β : Type} [CodecHandler H α β] (r : H) (input : IOQueue α) (item : Option α)" lean-ret="HandlerResult β × IOQueue α × H">handler</dfn> algorithm and might also have state. A <a>handler</a> algorithm takes an input
 <a for=/>I/O queue</a> and an <a for=list>item</a>, and returns
-<dfn>finished</dfn>, one or more <a for=list>items</a>, <dfn>error</dfn>
-optionally with a <a>code point</a>, or <dfn>continue</dfn>.
+<dfn lean-kind="const" lean-ctor="finished" lean-manual="Encoding.HandlerResult.finished">finished</dfn>, one or more <a for=list>items</a>, <dfn lean-kind="const" lean-ctor="error" lean-manual="Encoding.HandlerResult.error">error</dfn>
+optionally with a <a>code point</a>, or <dfn lean-kind="const" lean-ctor="cont" lean-manual="Encoding.HandlerResult.cont">continue</dfn>.
 
 <p class="note no-backref">The <a>replacement</a> and <a>UTF-16BE/LE</a> <a for=/>encodings</a> have
 no <a for=/>encoder</a>.
 
-<p>An <dfn>error mode</dfn> as used below is "<code>replacement</code>" or "<code>fatal</code>" for
+<p>An <dfn lean-kind="type" lean-manual="Encoding.ErrorMode">error mode</dfn> as used below is "<code>replacement</code>" or "<code>fatal</code>" for
 a <a for=/>decoder</a> and "<code>fatal</code>" or "<code>html</code>" for an <a for=/>encoder</a>.
 
 <p class=note>An XML processor would set <a for=/>error mode</a> to "<code>fatal</code>".
@@ -325,7 +327,7 @@ to silent data loss. Developers are strongly encouraged to use the <a>UTF-8</a>
 <hr>
 
 <div algorithm>
-<p>To <dfn lt="process a queue|processing a queue" id=concept-encoding-run>process a queue</dfn>
+<p>To <dfn lt="process a queue|processing a queue" id=concept-encoding-run lean-kind="algorithm" lean-manual="Encoding.processQueue" lean-params="{H α β : Type} [CodecHandler H α β] (ed : H) (input : IOQueue α) (output : IOQueue β) (mode : ErrorMode) (stepItem : Option α → H → IOQueue α → IOQueue β → ErrorMode → HandlerResult β × IOQueue α × IOQueue β × H := processAnItem)" lean-ret="HandlerResult β × IOQueue α × IOQueue β × H">process a queue</dfn>
 given an <a for=/>encoding</a>'s <a for=/>decoder</a> or <a for=/>encoder</a> instance
 <var>encoderDecoder</var>, <a for=/>I/O queue</a> <var>input</var>, <a for=/>I/O queue</a>
 <var>output</var>, and <a for=/>error mode</a> <var>mode</var>:
@@ -344,20 +346,20 @@ given an <a for=/>encoding</a>'s <a for=/>decoder</a> or <a for=/>encoder</a> in
 </ol>
 </div>
 
-<div algorithm>
+<div algorithm lean-params="{H α β : Type} [CodecHandler H α β] [QueuePush β Char] [QueuePush β (List UInt8)] (item : Option α) (encoderDecoder : H) (input : IOQueue α) (output : IOQueue β) (mode : ErrorMode)" lean-ret="HandlerResult β × IOQueue α × IOQueue β × H">
 <p>To <dfn lt="process an item|processing an item" id=concept-encoding-process>process an item</dfn>
 given an <a for=list>item</a> <var>item</var>, <a for=/>encoding</a>'s <a for=/>encoder</a> or
 <a for=/>decoder</a> instance <var>encoderDecoder</var>, <a for=/>I/O queue</a> <var>input</var>,
 <a for=/>I/O queue</a> <var>output</var>, and <a for=/>error mode</a> <var>mode</var>:
 
 <ol>
- <li><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not an <a for=/>encoder</a> instance or
+ <li lean-ignore><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not an <a for=/>encoder</a> instance or
  <var>mode</var> is not "<code>replacement</code>".
 
- <li><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not a <a for=/>decoder</a> instance or
+ <li lean-ignore><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not a <a for=/>decoder</a> instance or
  <var>mode</var> is not "<code>html</code>".
 
- <li><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not an <a for=/>encoder</a> instance or
+ <li lean-ignore><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not an <a for=/>encoder</a> instance or
  <var>item</var> is not a <a>surrogate</a>.
 
  <li><p>Let <var>result</var> be the result of running <var>encoderDecoder</var>'s <a>handler</a> on
@@ -377,7 +379,7 @@ given an <a for=list>item</a> <var>item</var>, <a for=/>encoding</a>'s <a for=/>
   <p>Otherwise, if <var>result</var> is one or more <a for=list>items</a>:
 
   <ol>
-   <li><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not a <a for=/>decoder</a> instance or
+   <li lean-ignore><p><a for=/>Assert</a>: <var>encoderDecoder</var> is not a <a for=/>decoder</a> instance or
    <var>result</var> does not contain any <a>surrogates</a>.
 
    <li><p><a>Push</a> <var>result</var> to <var>output</var>.
@@ -816,7 +818,7 @@ plans to remove these.</p>
 
 <h3 id=output-encodings>Output encodings</h3>
 
-<p>To <dfn export>get an output encoding</dfn> from an <a for=/>encoding</a>
+<p>To <dfn export lean-name="getOutputEncoding">get an output encoding</dfn> from an <a for=/>encoding</a>
 <var>encoding</var>:
 
 <ol>
@@ -1080,7 +1082,7 @@ different format here, to be able to represent ranges.)
  <a>end-of-queue</a> item from ever being pushed into the output I/O queue.
 </div>
 
-<div algorithm>
+<div algorithm lean-params="(ioQueue : IOQueue UInt8) (output : IOQueue Char := [])">
 <p>To <dfn export>UTF-8 decode</dfn> an I/O queue of bytes <var>ioQueue</var> given an optional I/O
 queue of scalar values <var>output</var> (default « »):
 
@@ -1098,7 +1100,7 @@ queue of scalar values <var>output</var> (default « »):
 </ol>
 </div>
 
-<div algorithm>
+<div algorithm lean-params="(ioQueue : IOQueue UInt8) (output : IOQueue Char := [])">
 <p>To <dfn export>UTF-8 decode without BOM</dfn> an I/O queue of bytes <var>ioQueue</var> given an
 optional I/O queue of scalar values <var>output</var> (default « »):
 
@@ -1130,7 +1132,7 @@ given an optional I/O queue of scalar values <var>output</var> (default « »):
 
 <hr>
 
-<div algorithm>
+<div algorithm lean-params="(ioQueue : IOQueue Char) (output : IOQueue UInt8 := [])">
 <p>To <dfn export>UTF-8 encode</dfn> an I/O queue of scalar values <var>ioQueue</var> given an
 optional I/O queue of bytes <var>output</var> (default « »), return the result of
 <a lt=encode for=/>encoding</a> <var>ioQueue</var> with encoding <a>UTF-8</a> and <var>output</var>.
@@ -1208,7 +1210,7 @@ corresponding to the byte order mark found, or null otherwise.
 
 <hr>
 
-<div algorithm>
+<div algorithm lean-params="(ioQueue : IOQueue Char) (encoding : Encoding) (output : IOQueue UInt8 := [])">
 <p>To <dfn export>encode</dfn> an I/O queue of scalar values <var>ioQueue</var> given an encoding
 <var>encoding</var> and an optional I/O queue of bytes <var>output</var> (default « »):
 
@@ -1227,18 +1229,18 @@ is safe as it never triggers <a>errors</a>. [[HTML]]
 
 <hr>
 
-<div algorithm>
+<div algorithm lean-name="getEncoder">
 <p>To <dfn export lt="get an encoder|getting an encoder">get an encoder</dfn> from an
 <a for=/>encoding</a> <var>encoding</var>:
 
 <ol>
- <li><p><a for=/>Assert</a>: <var>encoding</var> is not <a>replacement</a> or <a>UTF-16BE/LE</a>.
+ <li lean-ignore><p><a for=/>Assert</a>: <var>encoding</var> is not <a>replacement</a> or <a>UTF-16BE/LE</a>.
 
  <li><p>Return an instance of <var>encoding</var>'s <a for=/>encoder</a>.
 </ol>
 </div>
 
-<div algorithm>
+<div algorithm lean-effect="mut-queue" lean-params="(ioQueue : IOQueue Char) (encoder : Encoder) (output : IOQueue UInt8)" lean-ret="Option Nat × IOQueue UInt8 × IOQueue Char">
 <p>To <dfn export>encode or fail</dfn> an I/O queue of scalar values <var>ioQueue</var> given an
 <a for=/>encoder</a> instance <var>encoder</var> and an I/O queue of bytes <var>output</var>:
 
@@ -2189,9 +2191,9 @@ that are split between strings. [[!INFRA]]
 
 <h2 id=the-encoding>The encoding</h2>
 
-<h3 id=utf-8 dfn export>UTF-8</h3>
+<h3 id=utf-8 dfn export lean-kind="const" lean-manual="Encoding.utf8" lean-type="Encoding">UTF-8</h3>
 
-<h4 id=utf-8-decoder dfn algorithm export>UTF-8 decoder</h4>
+<h4 id=utf-8-decoder dfn algorithm export lean-params="(state : UTF8DecoderState) (ioQueue : IOQueue UInt8) (byte : Option UInt8)" lean-ret="HandlerResult Char × IOQueue UInt8 × UTF8DecoderState">UTF-8 decoder</h4>
 
 <p class=note>A byte order mark has priority over a label as it has been found to be more accurate
 in deployed content. Therefore it is not part of the <a>UTF-8 decoder</a> algorithm, but rather the
@@ -2199,7 +2201,7 @@ in deployed content. Therefore it is not part of the <a>UTF-8 decoder</a> algori
 
 <p><a>UTF-8</a>'s <a for=/>decoder</a> has an associated:
 
-<dl>
+<dl lean-name="UTF8DecoderState">
  <dt><dfn>UTF-8 code point</dfn>
  <dt><dfn>UTF-8 bytes seen</dfn>
  <dt><dfn>UTF-8 bytes needed</dfn>
@@ -2321,7 +2323,7 @@ achieve the same result are fine, even encouraged).
 [[!UNICODE]]
 
 
-<h4 id=utf-8-encoder dfn algorithm export>UTF-8 encoder</h4>
+<h4 id=utf-8-encoder dfn algorithm export lean-params="(unused : IOQueue Char) (codePoint : Option Char)" lean-ret="HandlerResult UInt8">UTF-8 encoder</h4>
 
 <p><a>UTF-8</a>'s <a for=/>encoder</a>'s <a>handler</a>, given <var ignore>unused</var> and
 <var>codePoint</var>, runs these steps:
@@ -2350,6 +2352,8 @@ achieve the same result are fine, even encouraged).
 
  <li>
   <p>While <var>count</var> is greater than 0:
+
+  <p class=note>Termination: each iteration strictly decreases <var>count</var>.
 
   <ol>
    <li><p>Set <var>temp</var> to
@@ -3443,7 +3447,7 @@ which is a byte, initially 0x00.
 
 <h2 id=legacy-miscellaneous-encodings>Legacy miscellaneous encodings</h2>
 
-<h3 id=replacement dfn export>replacement</h3>
+<h3 id=replacement dfn export lean-kind="const" lean-manual="Encoding.replacement" lean-type="Encoding">replacement</h3>
 
 <p class=note>The <a>replacement</a> <a for=/>encoding</a> exists to prevent certain
 attacks that abuse a mismatch between <a for=/>encodings</a> supported on
@@ -3471,7 +3475,7 @@ initially false.
 
 <h3 id=common-infrastructure-for-utf-16be-and-utf-16le>Common infrastructure for <a>UTF-16BE/LE</a></h3>
 
-<p><dfn export>UTF-16BE/LE</dfn> is <a>UTF-16BE</a> or <a>UTF-16LE</a>.
+<p><dfn export lean-name="isUTF16BELE">UTF-16BE/LE</dfn> is <a>UTF-16BE</a> or <a>UTF-16LE</a>.
 
 
 <h4 id=shared-utf-16-decoder dfn algorithm export>shared UTF-16 decoder</h4>
@@ -3550,7 +3554,7 @@ rather the <a>decode</a> algorithm.
 </ol>
 
 
-<h3 id=utf-16be dfn export>UTF-16BE</h3>
+<h3 id=utf-16be dfn export lean-kind="const" lean-manual="Encoding.utf16be" lean-type="Encoding">UTF-16BE</h3>
 
 <h4 id=utf-16be-decoder dfn algorithm export>UTF-16BE decoder</h4>
 
@@ -3558,7 +3562,7 @@ rather the <a>decode</a> algorithm.
 its <a>is UTF-16BE decoder</a> set to true.
 
 
-<h3 id=utf-16le dfn export>UTF-16LE</h3>
+<h3 id=utf-16le dfn export lean-kind="const" lean-manual="Encoding.utf16le" lean-type="Encoding">UTF-16LE</h3>
 
 <p class=note>"<code>utf-16</code>" is a <a for=encoding>label</a> for <a>UTF-16LE</a> to deal with
 deployed content.
