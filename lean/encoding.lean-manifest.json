@@ -9,7 +9,7 @@
   "imports": [
     "Bikeshed2Lean",
     "Infra",
-    "Encoding.Manual"
+    "Encoding.Prelude"
   ],
   "symbols": {
     "concept-stream": {

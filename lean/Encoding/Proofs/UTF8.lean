@@ -1,11 +1,14 @@
-import Encoding.Manual
-import Encoding.Generated
+module
+
+public import Encoding.Spec
 
 /-!
-# Encoding Proofs
+# UTF-8 Codec Equivalence and Round-Trip Proofs
 
-Connects the compiled definitions in `Encoding.Generated` (mechanically generated from
-`encoding.bs`) to clean algebraic UTF-8 models and proves:
+Internal proof module privately imported by `Encoding.Solution`. Connects the compiled
+definitions in `Encoding.Generated` (mechanically generated from `encoding.bs`) to the
+algebraic UTF-8 encoder model in `Encoding.Spec` and internal algebraic decoder models,
+proving:
 - Exact equivalence between `Encoding.utf8Encoder` / `Encoding.utf8Encode` and the
   per-character byte formula `utf8EncodeCharList` (`List.flatMap`).
 - `utf8EncodeCharList_nonempty_and_range` (every character encodes to 1–4 non-empty bytes,
@@ -108,37 +111,12 @@ private theorem char_ofNat_toNat_eq (c : Char) : Char.ofNat c.toNat = c := by
 
 /-! ## Algebraic UTF-8 Encoder Model & Compiled Equivalence -/
 
-/-- Clean algebraic per-character UTF-8 encoder matching `encoding.bs` `UTF-8 encoder`. -/
-def utf8EncodeCharList (c : Char) : List UInt8 :=
-  let n := c.toNat
-  if n ≤ 0x7F then
-    [UInt8.ofNat n]
-  else if n ≤ 0x7FF then
-    [UInt8.ofNat (0xC0 + n / 64), UInt8.ofNat (0x80 + n % 64)]
-  else if n ≤ 0xFFFF then
-    [UInt8.ofNat (0xE0 + n / 4096),
-     UInt8.ofNat (0x80 + (n / 64) % 64),
-     UInt8.ofNat (0x80 + n % 64)]
-  else
-    [UInt8.ofNat (0xF0 + n / 262144),
-     UInt8.ofNat (0x80 + (n / 4096) % 64),
-     UInt8.ofNat (0x80 + (n / 64) % 64),
-     UInt8.ofNat (0x80 + n % 64)]
-
-/-- Algebraic UTF-8 encoding of a character list (`List.flatMap`). -/
-def utf8EncodeList (cs : List Char) : List UInt8 :=
-  cs.flatMap utf8EncodeCharList
-
-/-- Algebraic UTF-8 encoding of a Lean `String`. -/
-def utf8EncodeString (s : String) : List UInt8 :=
-  utf8EncodeList s.toList
-
 private theorem isASCIICodePoint_char_iff (c : Char) :
     Infra.isASCIICodePoint c = decide (c.toNat ≤ 0x7F) := by
   simp [Infra.isASCIICodePoint]
 
 /-- Compiled `Encoding.utf8Encoder` agrees with `utf8EncodeCharList` on every character. -/
-theorem utf8Encoder_eq_utf8EncodeCharList (q : IOQueue Char) (c : Char) :
+public theorem utf8Encoder_eq_utf8EncodeCharList (q : IOQueue Char) (c : Char) :
     utf8Encoder q (some c) = .items (utf8EncodeCharList c) := by
   have hmax : c.toNat ≤ 0x10FFFF := char_toNat_le_max c
   unfold utf8Encoder utf8EncodeCharList
@@ -219,10 +197,10 @@ theorem utf8Encoder_eq_utf8EncodeCharList (q : IOQueue Char) (c : Char) :
           Nat.div_one, Nat.add_comm (c.toNat / 262144) 0xF0]
         rfl
 
-@[simp] theorem utf8Encoder_none (q : IOQueue Char) :
+@[simp] public theorem utf8Encoder_none (q : IOQueue Char) :
     utf8Encoder q none = .finished := rfl
 
-theorem utf8EncodeCharList_nonempty_and_range (c : Char) :
+public theorem utf8EncodeCharList_nonempty_and_range (c : Char) :
     utf8EncodeCharList c ≠ [] ∧
     (c.toNat ≤ 0x7F → utf8EncodeCharList c = [UInt8.ofNat c.toNat]) ∧
     (c.toNat > 0x7F → ∀ b ∈ utf8EncodeCharList c, b ≥ 0x80) := by
@@ -250,11 +228,11 @@ theorem utf8EncodeCharList_nonempty_and_range (c : Char) :
       · simp only [hffff, ↓reduceIte, List.mem_cons, List.not_mem_nil, or_false] at hb
         rcases hb with rfl | rfl | rfl | rfl <;> exact uint8_ofNat_ge_80 (by omega) (by omega)
 
-theorem utf8EncodeCharList_bom :
+public theorem utf8EncodeCharList_bom :
     utf8EncodeCharList '\uFEFF' = [0xEF, 0xBB, 0xBF] := by
   decide
 
-theorem utf8EncodeList_bom_prefix_iff (cs : List Char) :
+public theorem utf8EncodeList_bom_prefix_iff (cs : List Char) :
     (∃ rest, utf8EncodeList cs = 0xEF :: 0xBB :: 0xBF :: rest) ↔
     ∃ tail, cs = '\uFEFF' :: tail := by
   constructor
@@ -324,28 +302,28 @@ private theorem processQueue_utf8Encoder_step (mode : ErrorMode) (cs : List Char
     rw [ih (out ++ utf8EncodeCharList c)]
     simp [utf8EncodeList, List.flatMap_cons, List.append_assoc]
 
-theorem encode_utf8_eq (cs : List Char) (out : List UInt8) :
+public theorem encode_utf8_eq (cs : List Char) (out : List UInt8) :
     encode cs .utf8 out = out ++ utf8EncodeList cs := by
   unfold encode
   dsimp only
   rw [processQueue_utf8Encoder_step .html cs out]
 
-theorem utf8Encode_eq_append (cs : List Char) (out : List UInt8) :
+public theorem utf8Encode_eq_append (cs : List Char) (out : List UInt8) :
     utf8Encode cs out = out ++ utf8EncodeList cs := by
   unfold utf8Encode
   exact encode_utf8_eq cs out
 
-@[simp] theorem utf8Encode_eq_utf8EncodeList (cs : List Char) :
+@[simp] public theorem utf8Encode_eq_utf8EncodeList (cs : List Char) :
     utf8Encode cs = utf8EncodeList cs := by
   simpa using utf8Encode_eq_append cs []
 
-theorem utf8Encode_string (s : String) :
+public theorem utf8Encode_string (s : String) :
     utf8Encode s.toList = utf8EncodeString s := by
   rw [utf8Encode_eq_utf8EncodeList]
   rfl
 
-/-- `QueueConsumer` execution lemma for `URL/Proofs/SpecBridge.lean`. -/
-theorem getEncoder_utf8_run (cs : List Char) :
+/-- `QueueConsumer` execution lemma for `URL.Proofs.SpecBridge`. -/
+public theorem getEncoder_utf8_run (cs : List Char) :
     (getEncoder .utf8).run cs = (utf8Encode cs, none, []) := by
   rw [utf8Encode_eq_utf8EncodeList]
   unfold getEncoder mkEncodingEncoder Encoder.ofStep
@@ -356,7 +334,7 @@ theorem getEncoder_utf8_run (cs : List Char) :
     simp only [handlerToQueueConsumer_cons, utf8Encoder_eq_utf8EncodeCharList, ih,
       utf8EncodeList, List.flatMap_cons]
 
-theorem encodeOrFail_utf8 (cs : List Char) (out : List UInt8) :
+public theorem encodeOrFail_utf8 (cs : List Char) (out : List UInt8) :
     encodeOrFail cs (getEncoder .utf8) out = (none, out ++ utf8Encode cs, []) := by
   unfold encodeOrFail
   rw [processQueue_utf8Encoder_step .fatal cs out]
@@ -544,13 +522,18 @@ private theorem processAnItem_utf8Dec_cons_cont (st : UTF8DecoderState) (b : UIn
       (.cont, nextIn, out, utf8DecInst nextSt) := by
   simp [processAnItem, CodecHandler.runStep, utf8DecInst, hstep]
 
-/-- Compiled `processQueue` running `utf8Decoder` in replacement mode matches `utf8DecodeAux`. -/
-theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (out : List Char) :
-    (processQueue (utf8DecInst st) bs out .replacement processAnItem).2.2.1 =
-      out ++ utf8DecodeAux st bs := by
+private theorem utf8Decoder_some_ne_finished (st : UTF8DecoderState) (rest : IOQueue UInt8)
+    (b : UInt8) : (utf8Decoder st rest (some b)).1 ≠ .finished := by
+  simp only [utf8Decoder, Option.isNone_some, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+  repeat (first | split | (intro h; cases h))
+
+private theorem processQueue_utf8Decoder_full (st : UTF8DecoderState) (bs : List UInt8)
+    (out : List Char) :
+    let r := processQueue (utf8DecInst st) bs out .replacement processAnItem
+    r.1 = .finished ∧ r.2.1 = [] ∧ r.2.2.1 = out ++ utf8DecodeAux st bs := by
   have hmain : ∀ n st bs out, utf8DecRank st bs = n →
-      (processQueue (utf8DecInst st) bs out .replacement processAnItem).2.2.1 =
-        out ++ utf8DecodeAux st bs := by
+      let r := processQueue (utf8DecInst st) bs out .replacement processAnItem
+      r.1 = .finished ∧ r.2.1 = [] ∧ r.2.2.1 = out ++ utf8DecodeAux st bs := by
     intro n
     induction n using Nat.strongRecOn with
     | ind n ih =>
@@ -561,7 +544,7 @@ theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (o
         rw [utf8DecodeAux_nil]
         by_cases h0 : st.utf8BytesNeeded = 0
         · simp only [IOQueue.read, processAnItem_utf8Dec_nil_zero st h0 out, h0, ↓reduceIte,
-            List.append_nil]
+            List.append_nil, and_self]
         · have hpos : st.utf8BytesNeeded > 0 := Nat.pos_of_ne_zero h0
           have hrank : CodecHandler.rank (utf8DecInst { st with utf8BytesNeeded := 0 }) [] <
               CodecHandler.rank (utf8DecInst st) [] := by
@@ -570,7 +553,7 @@ theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (o
             ↓reduceIte]
           rw [processQueue.eq_1]
           simp only [IOQueue.read,
-            processAnItem_utf8Dec_nil_zero { st with utf8BytesNeeded := 0 } rfl]
+            processAnItem_utf8Dec_nil_zero { st with utf8BytesNeeded := 0 } rfl, and_self]
       | cons b rest =>
         obtain ⟨res, nextIn, nextSt, hstep⟩ :
             ∃ res nextIn nextSt, utf8Decoder st rest (some b) = (res, nextIn, nextSt) :=
@@ -580,8 +563,10 @@ theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (o
         simp only [IOQueue.read, hstep] at hdec
         cases res with
         | finished =>
-          simp only [IOQueue.read, processAnItem_utf8Dec_cons_finished st b rest out hstep,
-            List.append_nil]
+          exfalso
+          have hne := utf8Decoder_some_ne_finished st rest b
+          rw [hstep] at hne
+          exact hne rfl
         | items cs =>
           have hlt : utf8DecRank nextSt nextIn < n := by
             rw [← hr]; exact hdec (by simp)
@@ -591,7 +576,8 @@ theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (o
             rw [hr]; exact hlt
           simp only [IOQueue.read, processAnItem_utf8Dec_cons_items st b rest out cs hstep,
             hrank, ↓reduceDIte]
-          rw [ih _ hlt nextSt nextIn (out ++ cs) rfl, List.append_assoc]
+          rcases ih _ hlt nextSt nextIn (out ++ cs) rfl with ⟨hf, hd, ho⟩
+          exact ⟨hf, hd, by rw [ho, List.append_assoc]⟩
         | error cp? =>
           have hlt : utf8DecRank nextSt nextIn < n := by
             rw [← hr]; exact hdec (by simp)
@@ -601,8 +587,8 @@ theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (o
             rw [hr]; exact hlt
           simp only [IOQueue.read, processAnItem_utf8Dec_cons_error st b rest out cp? hstep,
             hrank, ↓reduceDIte]
-          rw [ih _ hlt nextSt nextIn (out ++ ['\uFFFD']) rfl]
-          simp [List.append_assoc]
+          rcases ih _ hlt nextSt nextIn (out ++ ['\uFFFD']) rfl with ⟨hf, hd, ho⟩
+          exact ⟨hf, hd, by simpa [List.append_assoc] using ho⟩
         | cont =>
           have hlt : utf8DecRank nextSt nextIn < n := by
             rw [← hr]; exact hdec (by simp)
@@ -614,6 +600,12 @@ theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (o
             hrank, ↓reduceDIte]
           exact ih _ hlt nextSt nextIn out rfl
   exact hmain (utf8DecRank st bs) st bs out rfl
+
+/-- Compiled `processQueue` running `utf8Decoder` in replacement mode matches `utf8DecodeAux`. -/
+theorem processQueue_utf8Decoder_eq (st : UTF8DecoderState) (bs : List UInt8) (out : List Char) :
+    (processQueue (utf8DecInst st) bs out .replacement processAnItem).2.2.1 =
+      out ++ utf8DecodeAux st bs :=
+  (processQueue_utf8Decoder_full st bs out).2.2
 
 private theorem prod4_out_eq
     (p : HandlerResult Char × IOQueue UInt8 × IOQueue Char × HandlerInstance UInt8 Char UTF8DecoderState)
@@ -644,6 +636,38 @@ theorem utf8Decode_eq (bs : List UInt8) (out : List Char) :
 @[simp] theorem utf8Decode_nil_eq (bs : List UInt8) :
     utf8Decode bs = utf8DecodeWithBOMList bs := by
   simpa using utf8Decode_eq bs []
+
+public theorem processQueue_utf8Decoder_finished (bs : List UInt8) (out : List Char) :
+    (processQueue
+      (mkDecoderFrom Encoding.utf8
+        (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))
+      bs out .replacement processAnItem).1 = .finished := by
+  rw [utf8DecInst_default_eq]
+  exact (processQueue_utf8Decoder_full {} bs out).1
+
+public theorem processQueue_utf8Decoder_drains (bs : List UInt8) (out : List Char) :
+    (processQueue
+      (mkDecoderFrom Encoding.utf8
+        (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))
+      bs out .replacement processAnItem).2.1 = [] := by
+  rw [utf8DecInst_default_eq]
+  exact (processQueue_utf8Decoder_full {} bs out).2.1
+
+public theorem processQueue_utf8Decoder_out (bs : List UInt8) (out : List Char) :
+    (processQueue
+      (mkDecoderFrom Encoding.utf8
+        (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))
+      bs out .replacement processAnItem).2.2.1 = out ++ utf8DecodeWithoutBOM bs := by
+  rw [utf8DecInst_default_eq, (processQueue_utf8Decoder_full {} bs out).2.2,
+    utf8DecodeWithoutBOM_nil_eq, utf8DecodeList]
+
+public theorem utf8DecodeWithoutBOM_append (bs : List UInt8) (out : List Char) :
+    utf8DecodeWithoutBOM bs out = out ++ utf8DecodeWithoutBOM bs := by
+  rw [utf8DecodeWithoutBOM_eq, utf8DecodeWithoutBOM_nil_eq]
+
+public theorem utf8Decode_append (bs : List UInt8) (out : List Char) :
+    utf8Decode bs out = out ++ utf8Decode bs := by
+  rw [utf8Decode_eq, utf8Decode_nil_eq]
 
 /-! ## UTF-8 Round-Trip & BOM Semantics Theorems -/
 
@@ -1013,12 +1037,12 @@ theorem utf8DecodeList_utf8EncodeList (cs : List Char) :
     exact congrArg (c :: ·) ih
 
 /-- Compiled UTF-8 round-trip: `UTF-8 decode without BOM` recovers any encoded sequence unconditionally. -/
-theorem utf8DecodeWithoutBOM_utf8Encode (cs : List Char) :
+public theorem utf8DecodeWithoutBOM_utf8Encode (cs : List Char) :
     utf8DecodeWithoutBOM (utf8Encode cs) = cs := by
   rw [utf8DecodeWithoutBOM_nil_eq, utf8Encode_eq_utf8EncodeList, utf8DecodeList_utf8EncodeList]
 
 /-- `UTF-8 decode without BOM` preserves a leading `0xEF 0xBB 0xBF` BOM as `U+FEFF` (`\uFEFF`). -/
-theorem utf8DecodeWithoutBOM_bom_prefix (bs : List UInt8) :
+public theorem utf8DecodeWithoutBOM_bom_prefix (bs : List UInt8) :
     utf8DecodeWithoutBOM (0xEF :: 0xBB :: 0xBF :: bs) = '\uFEFF' :: utf8DecodeWithoutBOM bs := by
   rw [utf8DecodeWithoutBOM_nil_eq, utf8DecodeWithoutBOM_nil_eq]
   unfold utf8DecodeList
@@ -1027,19 +1051,19 @@ theorem utf8DecodeWithoutBOM_bom_prefix (bs : List UInt8) :
   exact utf8DecodeAux_encodeChar_append '\uFEFF' bs
 
 /-- `UTF-8 decode` strips a leading `0xEF 0xBB 0xBF` BOM and decodes the remaining bytes. -/
-theorem utf8Decode_bom_prefix (bs : List UInt8) :
+public theorem utf8Decode_bom_prefix (bs : List UInt8) :
     utf8Decode (0xEF :: 0xBB :: 0xBF :: bs) = utf8DecodeWithoutBOM bs := by
   simp [utf8Decode_nil_eq, utf8DecodeWithBOMList, utf8DecodeWithoutBOM_nil_eq]
 
 /-- Without a leading `0xEF 0xBB 0xBF` BOM, `UTF-8 decode` agrees with `UTF-8 decode without BOM`. -/
-theorem utf8Decode_no_bom_prefix (bs : List UInt8) (h : bs.take 3 ≠ [0xEF, 0xBB, 0xBF]) :
+public theorem utf8Decode_no_bom_prefix (bs : List UInt8) (h : bs.take 3 ≠ [0xEF, 0xBB, 0xBF]) :
     utf8Decode bs = utf8DecodeWithoutBOM bs := by
   rw [utf8Decode_nil_eq, utf8DecodeWithoutBOM_nil_eq, utf8DecodeWithBOMList]
   have hne : (bs.take 3 == [0xEF, 0xBB, 0xBF]) = false := beq_false_of_ne h
   simp [hne]
 
 /-- `UTF-8 decode` strips a single leading `\uFEFF` from a UTF-8 encoded character list. -/
-theorem utf8Decode_utf8Encode_cons_bom (tail : List Char) :
+public theorem utf8Decode_utf8Encode_cons_bom (tail : List Char) :
     utf8Decode (utf8Encode ('\uFEFF' :: tail)) = tail := by
   rw [utf8Encode_eq_utf8EncodeList]
   have hpre : utf8EncodeList ('\uFEFF' :: tail) = 0xEF :: 0xBB :: 0xBF :: utf8EncodeList tail := by
@@ -1047,7 +1071,7 @@ theorem utf8Decode_utf8Encode_cons_bom (tail : List Char) :
   rw [hpre, utf8Decode_bom_prefix, utf8DecodeWithoutBOM_nil_eq, utf8DecodeList_utf8EncodeList]
 
 /-- On inputs not starting with `\uFEFF`, `UTF-8 decode` round-trips `utf8Encode`. -/
-theorem utf8Decode_utf8Encode_of_ne_bom (cs : List Char) (h : cs.head? ≠ some '\uFEFF') :
+public theorem utf8Decode_utf8Encode_of_ne_bom (cs : List Char) (h : cs.head? ≠ some '\uFEFF') :
     utf8Decode (utf8Encode cs) = cs := by
   have hnbom : (utf8Encode cs).take 3 ≠ [0xEF, 0xBB, 0xBF] := by
     intro ht

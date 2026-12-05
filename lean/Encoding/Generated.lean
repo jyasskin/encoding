@@ -1,11 +1,15 @@
-import Bikeshed2Lean
-import Infra
-import Encoding.Manual
+module
+
+public import Bikeshed2Lean
+public import Infra
+public import Encoding.Prelude
 
 /-!
 AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.
 Compiled mechanically by `bikeshed2lean.py` from `encoding.bs`.
 -/
+
+@[expose] public section
 
 namespace Encoding
 
@@ -215,3 +219,5 @@ def getOutputEncoding (encoding : Encoding) : Encoding :=
     encoding
 
 end Encoding
+
+end

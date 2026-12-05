@@ -1,22 +1,27 @@
-import Bikeshed2Lean
-import Infra
+module
+
+public import Bikeshed2Lean
+public import Infra
 
 /-!
 # Encoding Standard Runtime Primitives
 
-Primitive runtime types (`IOQueue`, `HandlerResult`, `ErrorMode`, `EncodeOrFailFn`,
-`Encoder`, `Encoding`, `HandlerInstance`, `CodecHandler`, `QueuePush`), immediate
-queue operations (`read`, `readN`, `peekN`, `push`, `prepend`, `restore`), and the
-total well-founded `processQueue` loop driver corresponding to WHATWG Encoding
-terminology (`#terminology`, `#encodings`, `#specification-hooks`).
+Prelude primitive bindings for the WHATWG Encoding Standard (`encoding.bs`).
+Contains ONLY runtime primitive types (`IOQueue`, `HandlerResult`, `ErrorMode`, `EncodeOrFailFn`,
+`Encoder`, `Encoding`, `HandlerInstance`, `CodecHandler`, `QueuePush`), immediate queue
+operations (`read`, `readN`, `peekN`, `push`, `prepend`, `restore`), and the total well-founded
+`processQueue` loop driver corresponding to WHATWG Encoding terminology
+(`#terminology`, `#encodings`, `#specification-hooks`).
 
 All spec algorithms (`UTF-8 decoder`, `UTF-8 encoder`, `UTF-8 decode`,
 `UTF-8 decode without BOM`, `UTF-8 encode`, `encode`, `encode or fail`,
 `get an encoder`, `get an output encoding`, `process an item`, `UTF-16BE/LE`)
-are compiled from `encoding.bs` into `Encoding.Generated`.
+are compiled directly from `encoding.bs` into `Encoding.Generated`.
 -/
 
 namespace Encoding
+
+@[expose] public section
 
 /-- Finite immediate WHATWG `I/O queue` (`#concept-stream`), represented directly as `List`.
     `end-of-queue` (`#end-of-stream`) is represented as `none` at read/handler boundaries. -/
@@ -104,7 +109,8 @@ inductive ErrorMode where
 /-- Type of `encode or fail` consumer callbacks expected by downstream specs (such as URL). -/
 abbrev EncodeOrFailFn := Bikeshed2Lean.QueueConsumer Char UInt8 Nat
 
-private def handlerToQueueConsumerAux (h : IOQueue Char → Option Char → HandlerResult UInt8) :
+/-- Recursive driver backing `handlerToQueueConsumer`. -/
+def handlerToQueueConsumerAux (h : IOQueue Char → Option Char → HandlerResult UInt8) :
     List Char → List UInt8 × Option Nat × List Char
   | [] => ([], none, [])
   | c :: cs =>
@@ -116,7 +122,8 @@ private def handlerToQueueConsumerAux (h : IOQueue Char → Option Char → Hand
     | .finished => ([], none, cs)
     | .cont => handlerToQueueConsumerAux h cs
 
-private theorem handlerToQueueConsumerAux_progress (h : IOQueue Char → Option Char → HandlerResult UInt8) :
+/-- Well-founded progress proof backing `handlerToQueueConsumer`. -/
+theorem handlerToQueueConsumerAux_progress (h : IOQueue Char → Option Char → HandlerResult UInt8) :
     ∀ xs, (handlerToQueueConsumerAux h xs).2.2.length ≤ xs.length ∧
       ((handlerToQueueConsumerAux h xs).2.1.isSome →
         (handlerToQueueConsumerAux h xs).2.2.length < xs.length) := by
@@ -271,5 +278,7 @@ def processQueue {H α β : Type} [CodecHandler H α β]
       (.error none, nextInput, nextOutput, nextED)
   | _ => (res, nextInput, nextOutput, nextED)
 termination_by CodecHandler.rank ed input
+
+end
 
 end Encoding

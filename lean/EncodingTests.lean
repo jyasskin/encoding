@@ -112,5 +112,8 @@ def main : IO Unit := do
   checkEq "encode HTML error mode"
     (Encoding.encode ['A', '€', 'B'] customEnc [])
     [0x41, 0x26, 0x23, 0x38, 0x33, 0x36, 0x34, 0x3B, 0x42]
+  checkEq "utf8EncodeString matches utf8Encode"
+    (Encoding.utf8EncodeString "Hello € 🚀")
+    (Encoding.utf8Encode "Hello € 🚀".toList)
 
   IO.println "encoding_tests PASS"

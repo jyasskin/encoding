@@ -1,6 +1,6 @@
 name = "Encoding"
 version = "0.1.0"
-defaultTargets = ["Encoding", "encoding_tests"]
+defaultTargets = ["Encoding", "VerifyAxioms", "EncodingTests", "encoding_tests"]
 
 [[require]]
 name = "Bikeshed2Lean"
