@@ -38,7 +38,7 @@ def processAnItem {H : Type} {α : Type} {β : Type} [CodecHandler H α β] [Que
       | _ =>
         (HandlerResult.cont, input_1, output, encoderDecoder_2)
 
-/-- Compiled from `encoding.bs`:L1244 (`#encode-or-fail`). -/
+/-- Compiled from `encoding.bs`:L1264 (`#encode-or-fail`). -/
 def encodeOrFail (ioQueue : IOQueue Char) (encoder : Encoder) (output : IOQueue UInt8) : Option Nat × IOQueue UInt8 × IOQueue Char :=
   let (potentialError, ioQueue_1, output_2, _) := (Encoding.processQueue encoder ioQueue output .fatal processAnItem)
   let output_3 := Encoding.QueuePush.pushVal output_2 (none : Option UInt8)
@@ -48,7 +48,7 @@ def encodeOrFail (ioQueue : IOQueue Char) (encoder : Encoder) (output : IOQueue 
   | _ =>
     (none, output_3, ioQueue_1)
 
-/-- Compiled from `encoding.bs`:L2204. -/
+/-- Compiled from `encoding.bs`:L2229. -/
 structure UTF8DecoderState where
   utf8CodePoint : Nat := 0
   utf8BytesSeen : Nat := 0
@@ -57,7 +57,7 @@ structure UTF8DecoderState where
   utf8UpperBoundary : UInt8 := 0xBF
   deriving DecidableEq, Repr, Inhabited
 
-/-- Compiled from `encoding.bs`:L2196 (`#utf-8-decoder`). -/
+/-- Compiled from `encoding.bs`:L2221 (`#utf-8-decoder`). -/
 def utf8Decoder (state : UTF8DecoderState) (ioQueue : IOQueue UInt8) (byte : Option UInt8) : HandlerResult Char × IOQueue UInt8 × UTF8DecoderState :=
   if (byte.isNone) && (state.utf8BytesNeeded != 0) then
     let state_1 := { state with utf8BytesNeeded := 0 }
@@ -157,12 +157,12 @@ def utf8Decode (ioQueue : IOQueue UInt8) (output : IOQueue Char := []) : IOQueue
     let (_, _, output_3, _) := (Encoding.processQueue (Encoding.mkDecoderFrom Encoding.utf8 (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0))) ioQueue output .replacement processAnItem)
     output_3
 
-/-- Compiled from `encoding.bs`:L1104 (`#utf-8-decode-without-bom`). -/
+/-- Compiled from `encoding.bs`:L1110 (`#utf-8-decode-without-bom`). -/
 def utf8DecodeWithoutBOM (ioQueue : IOQueue UInt8) (output : IOQueue Char := []) : IOQueue Char :=
   let (_, _, output_1, _) := (Encoding.processQueue (Encoding.mkDecoderFrom Encoding.utf8 (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0))) ioQueue output .replacement processAnItem)
   output_1
 
-/-- Compiled from `encoding.bs`:L2326 (`#utf-8-encoder`). -/
+/-- Compiled from `encoding.bs`:L2357 (`#utf-8-encoder`). -/
 def utf8Encoder (_unused : IOQueue Char) (codePoint : Option Char) : HandlerResult UInt8 :=
   match codePoint with
   | none =>
@@ -189,21 +189,21 @@ def utf8Encoder (_unused : IOQueue Char) (codePoint : Option Char) : HandlerResu
       | .ok (bytes_9, _) =>
         bytes_9
 
-/-- Compiled from `encoding.bs`:L1233 (`#get-an-encoder`). -/
+/-- Compiled from `encoding.bs`:L1253 (`#get-an-encoder`). -/
 def getEncoder (encoding : Encoding) : Encoder :=
   (Encoding.mkEncodingEncoder encoding utf8Encoder)
 
-/-- Compiled from `encoding.bs`:L1214 (`#encode`). -/
+/-- Compiled from `encoding.bs`:L1234 (`#encode`). -/
 def encode (ioQueue : IOQueue Char) (encoding : Encoding) (output : IOQueue UInt8 := []) : IOQueue UInt8 :=
   let encoder := (getEncoder encoding)
   let (_, _, output_1, _) := (Encoding.processQueue encoder ioQueue output .html processAnItem)
   output_1
 
-/-- Compiled from `encoding.bs`:L1136 (`#utf-8-encode`). -/
+/-- Compiled from `encoding.bs`:L1150 (`#utf-8-encode`). -/
 def utf8Encode (ioQueue : IOQueue Char) (output : IOQueue UInt8 := []) : IOQueue UInt8 :=
   (encode ioQueue Encoding.utf8 output)
 
-/-- Compiled from `encoding.bs`:L3478 (`#utf-16be-le`). -/
+/-- Compiled from `encoding.bs`:L3515 (`#utf-16be-le`). -/
 def isUTF16BELE (x : Encoding) : Bool :=
   (x == Encoding.utf16be) || (x == Encoding.utf16le)
 

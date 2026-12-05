@@ -1100,6 +1100,12 @@ queue of scalar values <var>output</var> (default « »):
 </ol>
 </div>
 
+Theorem: Given any <a for=/>I/O queue</a> of <a>bytes</a> <var>ioQueue</var> (with empty initial
+<var>output</var>), if <var>ioQueue</var> starts with 0xEF 0xBB 0xBF, then <a>UTF-8 decode</a>
+skips those three bytes and returns the same result as <a>UTF-8 decode without BOM</a> on the
+remaining bytes; otherwise, <a>UTF-8 decode</a> returns the same result as <a>UTF-8 decode without
+BOM</a> on <var>ioQueue</var>.
+
 <div algorithm lean-params="(ioQueue : IOQueue UInt8) (output : IOQueue Char := [])">
 <p>To <dfn export>UTF-8 decode without BOM</dfn> an I/O queue of bytes <var>ioQueue</var> given an
 optional I/O queue of scalar values <var>output</var> (default « »):
@@ -1111,6 +1117,14 @@ optional I/O queue of scalar values <var>output</var> (default « »):
  <li><p>Return <var>output</var>.
 </ol>
 </div>
+
+Theorem: For any <a for=/>I/O queue</a> of <a>scalar values</a> <var>input</var> (with empty initial
+<var>output</var>), <a>UTF-8 decode without BOM</a> applied to the result of <a>UTF-8 encode</a> on
+<var>input</var> returns <var>input</var>. On any <a for=/>I/O queue</a> of <a>bytes</a> starting with
+0xEF 0xBB 0xBF, <a>UTF-8 decode without BOM</a> preserves that prefix as a leading U+FEFF followed
+by the result of decoding the remaining bytes. Consequently, <a>UTF-8 decode</a> applied to
+<a>UTF-8 encode</a> of <var>input</var> strips a single leading U+FEFF if <var>input</var> starts
+with U+FEFF, and returns <var>input</var> otherwise.
 
 <div algorithm>
 <p>To <dfn export>UTF-8 decode without BOM or fail</dfn> an I/O queue of bytes <var>ioQueue</var>
@@ -1137,6 +1151,12 @@ given an optional I/O queue of scalar values <var>output</var> (default « »):
 optional I/O queue of bytes <var>output</var> (default « »), return the result of
 <a lt=encode for=/>encoding</a> <var>ioQueue</var> with encoding <a>UTF-8</a> and <var>output</var>.
 </div>
+
+Theorem: For any <a for=/>I/O queue</a> of <a>scalar values</a> <var>input</var> and initial
+<var>output</var> queue, <a>UTF-8 encode</a> (and <a lt=encode for=/>encode</a> with <a>UTF-8</a>)
+appends to <var>output</var> the concatenation of the bytes produced by <a>UTF-8 encoder</a> for
+each <a>scalar value</a> in <var>input</var>. With empty initial <var>output</var>, the resulting
+<a>byte sequence</a> starts with 0xEF 0xBB 0xBF if and only if <var>input</var> starts with U+FEFF.
 
 
 <h3 id=legacy-hooks>Legacy hooks for standards</h3>
@@ -1276,6 +1296,11 @@ is safe as it never triggers <a>errors</a>. [[HTML]]
  invoke it again, supplying the same <a for=/>encoder</a> instance and a new output I/O queue.
 </div>
 </div>
+
+Theorem: Given <a>UTF-8</a>'s <a for=/>encoder</a>, any <a for=/>I/O queue</a> of <a>scalar values</a>
+<var>input</var>, and any initial <var>output</var> queue, <a>encode or fail</a> never returns an
+<a>error</a>: it returns null, appends the output of <a>UTF-8 encode</a> on <var>input</var> to
+<var>output</var>, and leaves <var>input</var> empty.
 
 
 
@@ -2322,6 +2347,12 @@ behavior is permitted per the Encoding Standard (other algorithms that
 achieve the same result are fine, even encouraged).
 [[!UNICODE]]
 
+Theorem: When <a>processing a queue</a> with <a>UTF-8 decoder</a> in "<code>replacement</code>"
+<a for=/>error mode</a>, execution terminates on every finite input <a for=/>I/O queue</a> of
+<a>bytes</a>—including when an out-of-range byte triggers <a for="I/O queue">restoring</a> a byte
+to <var>ioQueue</var> or when <a>end-of-queue</a> terminates an incomplete sequence—and appends the
+resulting decoded <a>scalar values</a> to the output <a for=/>I/O queue</a>.
+
 
 <h4 id=utf-8-encoder dfn algorithm export lean-params="(unused : IOQueue Char) (codePoint : Option Char)" lean-ret="HandlerResult UInt8">UTF-8 encoder</h4>
 
@@ -2369,6 +2400,12 @@ achieve the same result are fine, even encouraged).
 
 <p class=note>This algorithm has identical results to the one described in the Unicode standard. It
 is included here for completeness. [[!UNICODE]]
+
+Theorem: On any <a>scalar value</a> <var>codePoint</var>, <a>UTF-8 encoder</a>'s
+<a for=/>handler</a> terminates and returns a non-empty sequence of <a>bytes</a> (never an
+<a>error</a>): if <var>codePoint</var> is an <a>ASCII code point</a>, it returns the single byte
+whose value equals <var>codePoint</var>; otherwise, every emitted byte is greater than or equal to
+0x80. On <a>end-of-queue</a>, it returns <a>finished</a>.
 
 
 
