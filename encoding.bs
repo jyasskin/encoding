@@ -11,7 +11,7 @@ Translation: ko https://ko.htmlspecs.com/encoding/
 Markup Shorthands: css off
 Translate IDs: dictdef-textdecoderoptions textdecoderoptions,dictdef-textdecodeoptions textdecodeoptions,index section-index
 Lean-Namespace: Encoding
-Lean-Import: Infra
+Lean-Import: Infra https://github.com/jyasskin/infra bikeshed2lean lean
 </pre>
 
 <pre class=biblio>

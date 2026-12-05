@@ -9,7 +9,6 @@ PYTHON ?= python3
 ENCODING_SPEC ?= encoding.bs
 ENCODING_GENERATED ?= lean/Encoding/Generated.lean
 ENCODING_MANIFEST ?= lean/encoding.lean-manifest.json
-INFRA_MANIFEST ?= $(abspath ../infra/lean/infra.lean-manifest.json)
 
 remote: encoding.bs
 	@ (HTTP_STATUS=$$(curl https://www.w3.org/publications/spec-generator/ \
@@ -36,20 +35,18 @@ deploy: encoding.bs
 	POST_BUILD_STEP='python visualize.py "$$DIR/"' \
 	bash ./deploy.sh
 
-generate: $(ENCODING_SPEC) $(INFRA_MANIFEST)
-	$(BIKESHED2LEAN) \
+generate: $(ENCODING_SPEC)
+	$(LAKE) --dir lean env $(BIKESHED2LEAN) \
 		--input $(ENCODING_SPEC) \
 		--output $(ENCODING_GENERATED) \
 		--manifest-out $(ENCODING_MANIFEST) \
-		--import-manifest $(INFRA_MANIFEST) \
 		--text-macro "COMMIT-SHA LOCAL-COPY"
 
-check-generated: $(ENCODING_SPEC) $(INFRA_MANIFEST)
-	$(BIKESHED2LEAN) \
+check-generated: $(ENCODING_SPEC)
+	$(LAKE) --dir lean env $(BIKESHED2LEAN) \
 		--input $(ENCODING_SPEC) \
 		--output $(ENCODING_GENERATED) \
 		--manifest-out $(ENCODING_MANIFEST) \
-		--import-manifest $(INFRA_MANIFEST) \
 		--text-macro "COMMIT-SHA LOCAL-COPY" \
 		--check
 
