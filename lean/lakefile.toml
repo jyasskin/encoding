@@ -1,6 +1,6 @@
 name = "Encoding"
 version = "0.1.0"
-defaultTargets = ["Encoding", "VerifyAxioms", "EncodingTests", "encoding_tests"]
+defaultTargets = ["Encoding", "EncodingTests", "encoding_tests"]
 
 [[require]]
 name = "Bikeshed2Lean"
@@ -18,9 +18,6 @@ subDir = "lean"
 
 [[lean_lib]]
 name = "Encoding"
-
-[[lean_lib]]
-name = "VerifyAxioms"
 
 [[lean_lib]]
 name = "EncodingTests"

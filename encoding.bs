@@ -1100,11 +1100,14 @@ queue of scalar values <var>output</var> (default « »):
 </ol>
 </div>
 
-Theorem: Given any <a for=/>I/O queue</a> of <a>bytes</a> <var>ioQueue</var> (with empty initial
-<var>output</var>), if <var>ioQueue</var> starts with 0xEF 0xBB 0xBF, then <a>UTF-8 decode</a>
-skips those three bytes and returns the same result as <a>UTF-8 decode without BOM</a> on the
-remaining bytes; otherwise, <a>UTF-8 decode</a> returns the same result as <a>UTF-8 decode without
-BOM</a> on <var>ioQueue</var>.
+<p class=theorem lean>Given any <a for=/>I/O queue</a> of <a>bytes</a> <var>ioQueue</var> (with empty initial
+<var>output</var>), <span lean-name="utf8Decode_bom_prefix"
+lean-signature="(bs : IOQueue UInt8) : utf8Decode (0xEF :: 0xBB :: 0xBF :: bs) = utf8DecodeWithoutBOM bs">if
+<var>ioQueue</var> starts with 0xEF 0xBB 0xBF, then <a>UTF-8 decode</a> skips those three bytes and
+returns the same result as <a>UTF-8 decode without BOM</a> on the remaining bytes</span>; otherwise,
+<span lean-name="utf8Decode_no_bom_prefix"
+lean-signature="(bs : IOQueue UInt8) (h : bs.take 3 ≠ [0xEF, 0xBB, 0xBF]) : utf8Decode bs = utf8DecodeWithoutBOM bs"><a>UTF-8
+decode</a> returns the same result as <a>UTF-8 decode without BOM</a> on <var>ioQueue</var></span>.</p>
 
 <div algorithm lean-params="(ioQueue : IOQueue UInt8) (output : IOQueue Char := [])">
 <p>To <dfn export>UTF-8 decode without BOM</dfn> an I/O queue of bytes <var>ioQueue</var> given an
@@ -1118,13 +1121,19 @@ optional I/O queue of scalar values <var>output</var> (default « »):
 </ol>
 </div>
 
-Theorem: For any <a for=/>I/O queue</a> of <a>scalar values</a> <var>input</var> (with empty initial
+<p class=theorem lean><span lean>For any <a for=/>I/O queue</a> of <a>scalar values</a> <var>input</var> (with empty initial
 <var>output</var>), <a>UTF-8 decode without BOM</a> applied to the result of <a>UTF-8 encode</a> on
-<var>input</var> returns <var>input</var>. On any <a for=/>I/O queue</a> of <a>bytes</a> starting with
-0xEF 0xBB 0xBF, <a>UTF-8 decode without BOM</a> preserves that prefix as a leading U+FEFF followed
-by the result of decoding the remaining bytes. Consequently, <a>UTF-8 decode</a> applied to
-<a>UTF-8 encode</a> of <var>input</var> strips a single leading U+FEFF if <var>input</var> starts
-with U+FEFF, and returns <var>input</var> otherwise.
+<var>input</var> returns <var>input</var>.</span> <span lean-name="utf8DecodeWithoutBOM_bom_prefix"
+lean-signature="(bs : IOQueue UInt8) : utf8DecodeWithoutBOM (0xEF :: 0xBB :: 0xBF :: bs) = '\uFEFF' :: utf8DecodeWithoutBOM bs">On
+any <a for=/>I/O queue</a> of <a>bytes</a> starting with 0xEF 0xBB 0xBF, <a>UTF-8 decode without
+BOM</a> preserves that prefix as a leading U+FEFF followed by the result of decoding the remaining
+bytes.</span> Consequently, <a>UTF-8 decode</a> applied to <a>UTF-8 encode</a> of <var>input</var>
+<span lean-name="utf8Decode_utf8Encode_cons_bom"
+lean-signature="(tail : IOQueue Char) : utf8Decode (utf8Encode ('\uFEFF' :: tail)) = tail">strips a
+single leading U+FEFF if <var>input</var> starts with U+FEFF</span>, and <span
+lean-name="utf8Decode_utf8Encode_of_ne_bom"
+lean-signature="(cs : IOQueue Char) (h : cs.head? ≠ some '\uFEFF') : utf8Decode (utf8Encode cs) = cs">returns
+<var>input</var> otherwise</span>.</p>
 
 <div algorithm>
 <p>To <dfn export>UTF-8 decode without BOM or fail</dfn> an I/O queue of bytes <var>ioQueue</var>
@@ -1152,11 +1161,17 @@ optional I/O queue of bytes <var>output</var> (default « »), return the result
 <a lt=encode for=/>encoding</a> <var>ioQueue</var> with encoding <a>UTF-8</a> and <var>output</var>.
 </div>
 
-Theorem: For any <a for=/>I/O queue</a> of <a>scalar values</a> <var>input</var> and initial
-<var>output</var> queue, <a>UTF-8 encode</a> (and <a lt=encode for=/>encode</a> with <a>UTF-8</a>)
-appends to <var>output</var> the concatenation of the bytes produced by <a>UTF-8 encoder</a> for
-each <a>scalar value</a> in <var>input</var>. With empty initial <var>output</var>, the resulting
-<a>byte sequence</a> starts with 0xEF 0xBB 0xBF if and only if <var>input</var> starts with U+FEFF.
+<p class=theorem lean>For any <a for=/>I/O queue</a> of <a>scalar values</a> <var>input</var> and initial
+<var>output</var> queue, <span lean-name="utf8Encode_eq_append"
+lean-signature="(cs : IOQueue Char) (out : IOQueue UInt8) : utf8Encode cs out = out ++ utf8EncodeList cs"><a>UTF-8
+encode</a></span> (and <span lean-name="encode_utf8_eq"
+lean-signature="(cs : IOQueue Char) (out : IOQueue UInt8) : encode cs .utf8 out = out ++ utf8EncodeList cs"><a
+lt=encode for=/>encode</a> with <a>UTF-8</a></span>) appends to <var>output</var> the concatenation
+of the bytes produced by <a>UTF-8 encoder</a> for each <a>scalar value</a> in <var>input</var>.
+<span lean-name="utf8EncodeList_bom_prefix_iff"
+lean-signature="(cs : List Char) : (∃ rest, utf8EncodeList cs = 0xEF :: 0xBB :: 0xBF :: rest) ↔ ∃ tail, cs = '\uFEFF' :: tail">With
+empty initial <var>output</var>, the resulting <a>byte sequence</a> starts with 0xEF 0xBB 0xBF if
+and only if <var>input</var> starts with U+FEFF.</span></p>
 
 
 <h3 id=legacy-hooks>Legacy hooks for standards</h3>
@@ -1297,10 +1312,12 @@ is safe as it never triggers <a>errors</a>. [[HTML]]
 </div>
 </div>
 
-Theorem: Given <a>UTF-8</a>'s <a for=/>encoder</a>, any <a for=/>I/O queue</a> of <a>scalar values</a>
+<p class=theorem lean-name="encodeOrFail_utf8"
+lean-signature="(cs : IOQueue Char) (out : IOQueue UInt8) : encodeOrFail cs (getEncoder .utf8) out = (none, out ++ utf8Encode cs, [])">Given
+<a>UTF-8</a>'s <a for=/>encoder</a>, any <a for=/>I/O queue</a> of <a>scalar values</a>
 <var>input</var>, and any initial <var>output</var> queue, <a>encode or fail</a> never returns an
 <a>error</a>: it returns null, appends the output of <a>UTF-8 encode</a> on <var>input</var> to
-<var>output</var>, and leaves <var>input</var> empty.
+<var>output</var>, and leaves <var>input</var> empty.</p>
 
 
 
@@ -2347,11 +2364,16 @@ behavior is permitted per the Encoding Standard (other algorithms that
 achieve the same result are fine, even encouraged).
 [[!UNICODE]]
 
-Theorem: When <a>processing a queue</a> with <a>UTF-8 decoder</a> in "<code>replacement</code>"
-<a for=/>error mode</a>, execution terminates on every finite input <a for=/>I/O queue</a> of
-<a>bytes</a>—including when an out-of-range byte triggers <a for="I/O queue">restoring</a> a byte
-to <var>ioQueue</var> or when <a>end-of-queue</a> terminates an incomplete sequence—and appends the
-resulting decoded <a>scalar values</a> to the output <a for=/>I/O queue</a>.
+<p class=theorem lean>When <a>processing a queue</a> with <a>UTF-8 decoder</a> in "<code>replacement</code>"
+<a for=/>error mode</a>, <span lean-name="processQueue_utf8Decoder_finished"
+lean-signature="(bs : IOQueue UInt8) (out : IOQueue Char) : (processQueue (mkDecoderFrom Encoding.utf8 (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0))) bs out .replacement processAnItem).1 = .finished">execution
+terminates</span> <span lean-name="processQueue_utf8Decoder_drains"
+lean-signature="(bs : IOQueue UInt8) (out : IOQueue Char) : (processQueue (mkDecoderFrom Encoding.utf8 (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0))) bs out .replacement processAnItem).2.1 = []">on
+every finite input <a for=/>I/O queue</a> of <a>bytes</a>—including when an out-of-range byte triggers
+<a for="I/O queue">restoring</a> a byte to <var>ioQueue</var> or when <a>end-of-queue</a>
+terminates an incomplete sequence</span>—and <span lean-name="processQueue_utf8Decoder_out"
+lean-signature="(bs : IOQueue UInt8) (out : IOQueue Char) : (processQueue (mkDecoderFrom Encoding.utf8 (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0))) bs out .replacement processAnItem).2.2.1 = out ++ utf8DecodeWithoutBOM bs">appends
+the resulting decoded <a>scalar values</a> to the output <a for=/>I/O queue</a></span>.</p>
 
 
 <h4 id=utf-8-encoder dfn algorithm export lean-params="(unused : IOQueue Char) (codePoint : Option Char)" lean-ret="HandlerResult UInt8">UTF-8 encoder</h4>
@@ -2401,11 +2423,16 @@ resulting decoded <a>scalar values</a> to the output <a for=/>I/O queue</a>.
 <p class=note>This algorithm has identical results to the one described in the Unicode standard. It
 is included here for completeness. [[!UNICODE]]
 
-Theorem: On any <a>scalar value</a> <var>codePoint</var>, <a>UTF-8 encoder</a>'s
-<a for=/>handler</a> terminates and returns a non-empty sequence of <a>bytes</a> (never an
-<a>error</a>): if <var>codePoint</var> is an <a>ASCII code point</a>, it returns the single byte
-whose value equals <var>codePoint</var>; otherwise, every emitted byte is greater than or equal to
-0x80. On <a>end-of-queue</a>, it returns <a>finished</a>.
+<p class=theorem lean>On any <a>scalar value</a> <var>codePoint</var>, <a>UTF-8 encoder</a>'s
+<a for=/>handler</a> <span lean-name="utf8Encoder_eq_utf8EncodeCharList"
+lean-signature="(q : IOQueue Char) (c : Char) : utf8Encoder q (some c) = .items (utf8EncodeCharList c)">terminates</span>
+and <span lean-name="utf8EncodeCharList_nonempty_and_range"
+lean-signature="(c : Char) : utf8EncodeCharList c ≠ [] ∧ (c.toNat ≤ 0x7F → utf8EncodeCharList c = [UInt8.ofNat c.toNat]) ∧ (c.toNat > 0x7F → ∀ b ∈ utf8EncodeCharList c, b ≥ 0x80)">returns
+a non-empty sequence of <a>bytes</a> (never an <a>error</a>): if <var>codePoint</var> is an <a>ASCII
+code point</a>, it returns the single byte whose value equals <var>codePoint</var>; otherwise, every
+emitted byte is greater than or equal to 0x80</span>. <span lean-name="utf8Encoder_none"
+lean-signature="(q : IOQueue Char) : utf8Encoder q none = .finished">On <a>end-of-queue</a>, it
+returns <a>finished</a>.</span></p>
 
 
 

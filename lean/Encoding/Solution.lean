@@ -42,11 +42,11 @@ theorem utf8EncodeList_bom_prefix_iff (cs : List Char) :
     ∃ tail, cs = '\uFEFF' :: tail :=
   Encoding.Proofs.utf8EncodeList_bom_prefix_iff cs
 
-theorem encode_utf8_eq (cs : List Char) (out : List UInt8) :
+theorem encode_utf8_eq (cs : IOQueue Char) (out : IOQueue UInt8) :
     encode cs .utf8 out = out ++ utf8EncodeList cs :=
   Encoding.Proofs.encode_utf8_eq cs out
 
-theorem utf8Encode_eq_append (cs : List Char) (out : List UInt8) :
+theorem utf8Encode_eq_append (cs : IOQueue Char) (out : IOQueue UInt8) :
     utf8Encode cs out = out ++ utf8EncodeList cs :=
   Encoding.Proofs.utf8Encode_eq_append cs out
 
@@ -62,27 +62,27 @@ theorem getEncoder_utf8_run (cs : List Char) :
     (getEncoder .utf8).run cs = (utf8Encode cs, none, []) :=
   Encoding.Proofs.getEncoder_utf8_run cs
 
-theorem encodeOrFail_utf8 (cs : List Char) (out : List UInt8) :
+theorem encodeOrFail_utf8 (cs : IOQueue Char) (out : IOQueue UInt8) :
     encodeOrFail cs (getEncoder .utf8) out = (none, out ++ utf8Encode cs, []) :=
   Encoding.Proofs.encodeOrFail_utf8 cs out
 
 /-! ## `UTF-8 decoder`, `utf8DecodeWithoutBOM`, & `utf8Decode` Theorems -/
 
-theorem processQueue_utf8Decoder_finished (bs : List UInt8) (out : List Char) :
+theorem processQueue_utf8Decoder_finished (bs : IOQueue UInt8) (out : IOQueue Char) :
     (processQueue
       (mkDecoderFrom Encoding.utf8
         (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))
       bs out .replacement processAnItem).1 = .finished :=
   Encoding.Proofs.processQueue_utf8Decoder_finished bs out
 
-theorem processQueue_utf8Decoder_drains (bs : List UInt8) (out : List Char) :
+theorem processQueue_utf8Decoder_drains (bs : IOQueue UInt8) (out : IOQueue Char) :
     (processQueue
       (mkDecoderFrom Encoding.utf8
         (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))
       bs out .replacement processAnItem).2.1 = [] :=
   Encoding.Proofs.processQueue_utf8Decoder_drains bs out
 
-theorem processQueue_utf8Decoder_out (bs : List UInt8) (out : List Char) :
+theorem processQueue_utf8Decoder_out (bs : IOQueue UInt8) (out : IOQueue Char) :
     (processQueue
       (mkDecoderFrom Encoding.utf8
         (utf8Decoder, fun q st => 2 * q.length + (if st.utf8BytesNeeded > 0 then 1 else 0)))
@@ -97,27 +97,27 @@ theorem utf8Decode_append (bs : List UInt8) (out : List Char) :
     utf8Decode bs out = out ++ utf8Decode bs :=
   Encoding.Proofs.utf8Decode_append bs out
 
-theorem utf8DecodeWithoutBOM_utf8Encode (cs : List Char) :
+theorem utf8DecodeWithoutBOM_utf8Encode (cs : IOQueue Char) :
     utf8DecodeWithoutBOM (utf8Encode cs) = cs :=
   Encoding.Proofs.utf8DecodeWithoutBOM_utf8Encode cs
 
-theorem utf8DecodeWithoutBOM_bom_prefix (bs : List UInt8) :
+theorem utf8DecodeWithoutBOM_bom_prefix (bs : IOQueue UInt8) :
     utf8DecodeWithoutBOM (0xEF :: 0xBB :: 0xBF :: bs) = '\uFEFF' :: utf8DecodeWithoutBOM bs :=
   Encoding.Proofs.utf8DecodeWithoutBOM_bom_prefix bs
 
-theorem utf8Decode_bom_prefix (bs : List UInt8) :
+theorem utf8Decode_bom_prefix (bs : IOQueue UInt8) :
     utf8Decode (0xEF :: 0xBB :: 0xBF :: bs) = utf8DecodeWithoutBOM bs :=
   Encoding.Proofs.utf8Decode_bom_prefix bs
 
-theorem utf8Decode_no_bom_prefix (bs : List UInt8) (h : bs.take 3 ≠ [0xEF, 0xBB, 0xBF]) :
+theorem utf8Decode_no_bom_prefix (bs : IOQueue UInt8) (h : bs.take 3 ≠ [0xEF, 0xBB, 0xBF]) :
     utf8Decode bs = utf8DecodeWithoutBOM bs :=
   Encoding.Proofs.utf8Decode_no_bom_prefix bs h
 
-theorem utf8Decode_utf8Encode_cons_bom (tail : List Char) :
+theorem utf8Decode_utf8Encode_cons_bom (tail : IOQueue Char) :
     utf8Decode (utf8Encode ('\uFEFF' :: tail)) = tail :=
   Encoding.Proofs.utf8Decode_utf8Encode_cons_bom tail
 
-theorem utf8Decode_utf8Encode_of_ne_bom (cs : List Char) (h : cs.head? ≠ some '\uFEFF') :
+theorem utf8Decode_utf8Encode_of_ne_bom (cs : IOQueue Char) (h : cs.head? ≠ some '\uFEFF') :
     utf8Decode (utf8Encode cs) = cs :=
   Encoding.Proofs.utf8Decode_utf8Encode_of_ne_bom cs h
 

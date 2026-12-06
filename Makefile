@@ -9,6 +9,9 @@ PYTHON ?= python3
 ENCODING_SPEC ?= encoding.bs
 ENCODING_GENERATED ?= lean/Encoding/Generated.lean
 ENCODING_MANIFEST ?= lean/encoding.lean-manifest.json
+ENCODING_CHALLENGE ?= lean/Encoding/Challenge.lean
+ENCODING_COMPARATOR ?= lean/comparator.json
+COMPARATOR_FLAGS ?=
 
 remote: encoding.bs
 	@ (HTTP_STATUS=$$(curl https://www.w3.org/publications/spec-generator/ \
@@ -40,6 +43,8 @@ generate: $(ENCODING_SPEC)
 		--input $(ENCODING_SPEC) \
 		--output $(ENCODING_GENERATED) \
 		--manifest-out $(ENCODING_MANIFEST) \
+		--challenge-out $(ENCODING_CHALLENGE) \
+		--comparator-out $(ENCODING_COMPARATOR) \
 		--text-macro "COMMIT-SHA LOCAL-COPY"
 
 check-generated: $(ENCODING_SPEC)
@@ -47,6 +52,8 @@ check-generated: $(ENCODING_SPEC)
 		--input $(ENCODING_SPEC) \
 		--output $(ENCODING_GENERATED) \
 		--manifest-out $(ENCODING_MANIFEST) \
+		--challenge-out $(ENCODING_CHALLENGE) \
+		--comparator-out $(ENCODING_COMPARATOR) \
 		--text-macro "COMMIT-SHA LOCAL-COPY" \
 		--check
 
@@ -88,10 +95,10 @@ print(f"HTML OK: {len(p.dfns)} dfn ids, {len(lean_dfns)} data-lean dfns + {len(p
 	rm -f /tmp/encoding-verify-proof.html
 
 verify-proof: check-generated
-	$(LAKE) --dir lean build 2>&1 | tee /tmp/encoding-lake-build.log && ! grep -E '^warning: (Encoding/|Encoding\.lean|VerifyAxioms\.lean|EncodingTests\.lean)' /tmp/encoding-lake-build.log && rm -f /tmp/encoding-lake-build.log
-	$(LAKE) --dir lean env lean lean/VerifyAxioms.lean > /tmp/encoding-verify-axioms.out && cat /tmp/encoding-verify-axioms.out && ! grep -qE 'sorryAx|Lean\.ofReduceBool' /tmp/encoding-verify-axioms.out && rm -f /tmp/encoding-verify-axioms.out
+	$(LAKE) --dir lean build 2>&1 | tee /tmp/encoding-lake-build.log && ! grep -E '^warning: (Encoding/|Encoding\.lean|EncodingTests\.lean)' /tmp/encoding-lake-build.log && rm -f /tmp/encoding-lake-build.log
+	cd lean && $(LAKE) comparator $(COMPARATOR_FLAGS)
 	$(LAKE) --dir lean exe encoding_tests
-	! grep -rnE '\b(sorry|admit|native_decide|partial)\b' lean/Encoding/ lean/Encoding.lean lean/VerifyAxioms.lean lean/EncodingTests.lean
+	! grep -rnE --exclude=Challenge.lean '\b(sorry|admit|native_decide|partial)\b' lean/Encoding/ lean/Encoding.lean lean/EncodingTests.lean
 	$(MAKE) html
 
 check: verify-proof

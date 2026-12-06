@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Encoding.Challenge",
+  "solution_module": "Encoding.Solution",
+  "theorem_names": [
+    "Encoding.utf8Decode_bom_prefix",
+    "Encoding.utf8Decode_no_bom_prefix",
+    "Encoding.utf8DecodeWithoutBOM_utf8Encode",
+    "Encoding.utf8DecodeWithoutBOM_bom_prefix",
+    "Encoding.utf8Decode_utf8Encode_cons_bom",
+    "Encoding.utf8Decode_utf8Encode_of_ne_bom",
+    "Encoding.utf8Encode_eq_append",
+    "Encoding.encode_utf8_eq",
+    "Encoding.utf8EncodeList_bom_prefix_iff",
+    "Encoding.encodeOrFail_utf8",
+    "Encoding.processQueue_utf8Decoder_finished",
+    "Encoding.processQueue_utf8Decoder_drains",
+    "Encoding.processQueue_utf8Decoder_out",
+    "Encoding.utf8Encoder_eq_utf8EncodeCharList",
+    "Encoding.utf8EncodeCharList_nonempty_and_range",
+    "Encoding.utf8Encoder_none"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
