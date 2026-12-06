@@ -1,6 +1,7 @@
 name = "Encoding"
 version = "0.1.0"
 defaultTargets = ["Encoding", "EncodingTests", "encoding_tests"]
+leanOptions = { warningAsError = true }
 
 [[require]]
 name = "Bikeshed2Lean"

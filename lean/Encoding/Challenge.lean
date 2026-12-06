@@ -7,6 +7,10 @@ AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.
 Compiled mechanically by `bikeshed2lean.py` from `encoding.bs`.
 -/
 
+-- Challenge files intentionally carry `sorry` proof obligations checked by `lake comparator`;
+-- silence only `warn.sorry` so package-level `warningAsError = true` still catches other warnings.
+set_option warn.sorry false
+
 namespace Encoding
 
 public section
