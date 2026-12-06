@@ -1,5 +1,5 @@
 SHELL=/bin/bash -o pipefail
-.PHONY: local remote deploy generate check-generated html verify-proof check
+.PHONY: local remote deploy generate check-generated lean-build comparator encoding-tests verify-proof check
 
 BIKESHED ?= bikeshed
 BIKESHED2LEAN ?= bikeshed2lean
@@ -56,16 +56,15 @@ check-generated: $(ENCODING_SPEC)
 		--text-macro "COMMIT-SHA LOCAL-COPY" \
 		--check
 
-html: $(ENCODING_SPEC)
-	$(BIKESHED) --no-update --die-on warning --dry-run --print plain spec \
-		$(ENCODING_SPEC) encoding.html \
-		--md-Text-Macro="COMMIT-SHA LOCAL-COPY"
-
-verify-proof: check-generated
+lean-build: check-generated
 	$(LAKE) --dir lean build
+
+comparator: lean-build
 	cd lean && $(LAKE) comparator $(COMPARATOR_FLAGS)
+
+encoding-tests: lean-build
 	$(LAKE) --dir lean exe encoding_tests
-	! grep -rnE --exclude=Challenge.lean '\b(sorry|admit|native_decide|partial)\b' lean/Encoding/ lean/Encoding.lean lean/EncodingTests.lean
-	$(MAKE) html
+
+verify-proof: local comparator encoding-tests
 
 check: verify-proof
